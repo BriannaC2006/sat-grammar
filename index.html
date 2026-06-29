@@ -1,0 +1,1349 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SAT Grammar Teaching Quality Audit Edition</title>
+  <style>
+    :root {
+      --ink: #16202c;
+      --muted: #607083;
+      --line: #d8e1ec;
+      --paper: #f7f9fc;
+      --panel: #fff;
+      --core: #0f766e;
+      --trap: #b42318;
+      --strategy: #3157a4;
+      --practice: #8a4b0f;
+      --soft-core: #e8f6f3;
+      --soft-trap: #fff0ed;
+      --soft-strategy: #edf3ff;
+      --soft-practice: #fff6e7;
+      --shadow: 0 18px 48px rgba(22, 32, 44, .10);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: #f2f5f9;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", Arial, sans-serif;
+      line-height: 1.62;
+    }
+    a { color: inherit; }
+    .hero {
+      position: relative;
+      min-height: 58vh;
+      display: grid;
+      align-items: end;
+      overflow: hidden;
+      color: #fff;
+      background: #101d2b;
+    }
+    .hero img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(.52) saturate(.95);
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(8, 18, 29, .92), rgba(8, 18, 29, .54) 58%, rgba(8, 18, 29, .2));
+    }
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      width: min(1200px, calc(100% - 40px));
+      margin: 0 auto;
+      padding: 72px 0 52px;
+    }
+    .eyebrow {
+      display: inline-flex;
+      margin-bottom: 18px;
+      padding: 7px 12px;
+      border: 1px solid rgba(255,255,255,.34);
+      border-radius: 999px;
+      background: rgba(255,255,255,.13);
+      font-size: 13px;
+      font-weight: 800;
+      backdrop-filter: blur(8px);
+    }
+    h1 {
+      max-width: 960px;
+      margin: 0;
+      font-size: clamp(35px, 5.6vw, 70px);
+      line-height: 1.04;
+      letter-spacing: 0;
+    }
+    .subtitle {
+      max-width: 880px;
+      margin: 18px 0 0;
+      color: rgba(255,255,255,.9);
+      font-size: clamp(16px, 2vw, 21px);
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      border-bottom: 1px solid var(--line);
+      background: rgba(247,249,252,.94);
+      backdrop-filter: blur(12px);
+    }
+    .topbar-inner {
+      width: min(1220px, calc(100% - 32px));
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 14px;
+      align-items: center;
+      padding: 12px 0;
+    }
+    .search {
+      width: 100%;
+      min-height: 42px;
+      padding: 10px 14px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      color: var(--ink);
+      font: inherit;
+    }
+    .search-meta { color: var(--muted); font-size: 13px; white-space: nowrap; }
+    .layout {
+      width: min(1220px, calc(100% - 32px));
+      margin: 24px auto 80px;
+      display: grid;
+      grid-template-columns: 286px minmax(0, 1fr);
+      gap: 24px;
+    }
+    .toc {
+      position: sticky;
+      top: 78px;
+      align-self: start;
+      max-height: calc(100vh - 96px);
+      overflow: auto;
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      box-shadow: var(--shadow);
+    }
+    .toc h2 { margin: 0 0 10px; font-size: 15px; }
+    .toc a {
+      display: block;
+      padding: 7px 8px;
+      border-radius: 7px;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 13px;
+      overflow-wrap: anywhere;
+    }
+    .toc a:hover { background: #f1f5f9; color: var(--ink); }
+    .chapter-link { margin-top: 8px; color: var(--ink) !important; font-weight: 900; }
+    .topic-link { padding-left: 18px !important; }
+    .chapter {
+      margin-bottom: 24px;
+      padding: 28px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      box-shadow: var(--shadow);
+    }
+    .chapter-head {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 14px;
+      align-items: start;
+      margin-bottom: 18px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--line);
+    }
+    h2 { margin: 0; font-size: clamp(25px, 3.4vw, 38px); line-height: 1.18; letter-spacing: 0; }
+    h3 { margin: 0 0 10px; font-size: 22px; line-height: 1.25; letter-spacing: 0; }
+    h4 { margin: 0 0 8px; font-size: 16px; line-height: 1.3; }
+    p { margin: 0 0 10px; }
+    ul, ol { margin: 8px 0 0; padding-left: 22px; }
+    li { margin: 5px 0; }
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 14px; }
+    th, td { padding: 10px; border: 1px solid var(--line); text-align: left; vertical-align: top; }
+    th { background: #eef3f8; font-weight: 900; }
+    .lede { color: var(--muted); font-size: 16px; }
+    .badge-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      min-height: 24px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+    .core { background: var(--soft-core); color: var(--core); }
+    .trap { background: var(--soft-trap); color: var(--trap); }
+    .strategy { background: var(--soft-strategy); color: var(--strategy); }
+    .practice-tag { background: var(--soft-practice); color: var(--practice); }
+    .topic {
+      margin-top: 18px;
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--panel);
+    }
+    .topic.hidden { display: none; }
+    .topic-title {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+    }
+    .topic-title h3 { margin: 0; }
+    .teaching-step {
+      margin-top: 14px;
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--paper);
+    }
+    .teaching-step h4 { color: var(--strategy); }
+    .rules {
+      counter-reset: rule;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .formula {
+      position: relative;
+      display: block;
+      min-height: 46px;
+      padding: 10px 12px 10px 44px;
+      border: 1px solid #c9e3dd;
+      border-radius: 8px;
+      background: #eef7f5;
+      color: #0f5f58;
+      font-family: "SFMono-Regular", Consolas, Menlo, monospace;
+      font-size: 13px;
+      font-weight: 900;
+      overflow-wrap: anywhere;
+    }
+    .formula::before {
+      counter-increment: rule;
+      content: counter(rule);
+      position: absolute;
+      left: 12px;
+      top: 10px;
+      width: 22px;
+      height: 22px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--core);
+      color: #fff;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 12px;
+    }
+    .examples {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 10px;
+    }
+    .example-card {
+      position: relative;
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-top: 5px solid var(--strategy);
+      border-radius: 8px;
+      background: #fff;
+    }
+    .example-card.basic { border-top-color: var(--core); }
+    .example-card.sat-style { border-top-color: var(--strategy); }
+    .example-card.trap-example-card { border-top-color: var(--trap); }
+    .example-label {
+      display: inline-flex;
+      align-items: center;
+      margin-bottom: 8px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 900;
+      background: var(--soft-strategy);
+      color: var(--strategy);
+    }
+    .example-card.basic .example-label { background: var(--soft-core); color: var(--core); }
+    .example-card.trap-example-card .example-label { background: var(--soft-trap); color: var(--trap); }
+    .example-section-title {
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: .02em;
+    }
+    .wrong, .correct {
+      margin-top: 8px;
+      padding: 9px;
+      border-radius: 7px;
+      font-family: "SFMono-Regular", Consolas, Menlo, monospace;
+      font-size: 13px;
+      overflow-wrap: anywhere;
+    }
+    .wrong { background: #fff1f0; color: #9f1f17; }
+    .correct { background: #ecfdf3; color: #087443; }
+    .why { margin-top: 9px; color: var(--muted); font-size: 14px; }
+    .trap-list {
+      display: grid;
+      gap: 10px;
+      margin-top: 8px;
+      padding-left: 0;
+      list-style: none;
+    }
+    .trap-item {
+      padding: 12px;
+      border: 1px solid #f0c4bf;
+      border-radius: 8px;
+      background: #fffafa;
+    }
+    .trap-name {
+      font-weight: 900;
+      color: var(--trap);
+    }
+    .trap-example {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .trap-example .wrong,
+    .trap-example .correct {
+      margin-top: 0;
+    }
+    .practice-box {
+      border-left: 5px solid var(--practice);
+      background: #fffaf1;
+    }
+    .answer-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .choice {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ead7b2;
+      border-radius: 7px;
+      background: #fff;
+      color: var(--ink);
+      font: inherit;
+      text-align: left;
+      cursor: pointer;
+      transition: border-color .15s ease, background .15s ease, transform .15s ease;
+    }
+    .choice:hover {
+      border-color: var(--practice);
+      background: #fff7e8;
+      transform: translateY(-1px);
+    }
+    .choice.is-correct {
+      border-color: #119462;
+      background: #eafaf1;
+      color: #075f3e;
+      font-weight: 800;
+    }
+    .choice.is-wrong {
+      border-color: #c0392b;
+      background: #fff1f0;
+      color: #9f1f17;
+      font-weight: 800;
+    }
+    .choice:disabled {
+      cursor: default;
+      transform: none;
+    }
+    .answer-step {
+      display: none;
+    }
+    .answer-step.is-visible {
+      display: block;
+    }
+    .answer-status {
+      margin-bottom: 8px;
+      font-weight: 900;
+    }
+    details {
+      margin-top: 12px;
+      padding: 12px;
+      border: 1px solid #d4deea;
+      border-radius: 8px;
+      background: #f7fafc;
+    }
+    summary { cursor: pointer; font-weight: 900; }
+    .checklist, .summary-box {
+      margin-top: 18px;
+      padding: 16px;
+      border-radius: 8px;
+      border: 1px solid #d7c7a6;
+      background: #fff8e9;
+    }
+    .coverage td:first-child { font-weight: 900; color: var(--strategy); }
+    @media (max-width: 980px) {
+      .topbar-inner { grid-template-columns: 1fr; }
+      .layout { width: calc(100% - 32px); grid-template-columns: minmax(0, 1fr); }
+      .layout > div, .toc, .chapter, .topic { width: 100%; max-width: 100%; min-width: 0; }
+      .toc { position: static; max-height: none; }
+      .toc a, .chapter, .topic, .teaching-step, .example-card, .choice { overflow-wrap: anywhere; }
+      .chapter-head { grid-template-columns: 1fr; }
+      .rules, .examples, .answer-grid, .trap-example { grid-template-columns: 1fr; }
+      table { display: block; overflow-x: auto; }
+    }
+    @media print {
+      body { background: #fff; }
+      .hero, .topbar, .toc { display: none; }
+      .layout { display: block; width: auto; margin: 0; }
+      .chapter, .topic { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <img src="sat-grammar-hero.png" alt="SAT grammar teaching desk with annotated sentences">
+    <div class="hero-inner">
+      <div class="eyebrow">Teaching Quality Audit Edition | 教学质量审查修正版</div>
+      <h1>SAT Grammar 完整教学讲义</h1>
+      <p class="subtitle">本版重点修正例句质量、Wrong/Correct 一致性、SAT 风格练习、Common Traps、Quick Summary 和课堂讲授顺序。内容按 PDF 考点与 SAT Reading and Writing 真实考法组织。</p>
+    </div>
+  </header>
+
+  <div class="topbar">
+    <div class="topbar-inner">
+      <input id="search" class="search" type="search" placeholder="Search grammar topics, e.g. subordination, supplements, modifier, 过渡词, 同位语">
+      <div id="searchMeta" class="search-meta">Showing all topics</div>
+    </div>
+  </div>
+
+  <main class="layout">
+    <aside class="toc">
+      <h2>Teaching Contents</h2>
+      <div id="toc"></div>
+    </aside>
+    <div id="content"></div>
+  </main>
+
+  <script>
+    const shared = {
+      boundaryTraps: ["comma splice: IC, IC", "run-on sentence without punctuation", "fragment after because/although/when", "using however as if it were but", "semicolon followed by a phrase, not an IC"],
+      boundaryTake: ["Ask whether each side can stand alone.", "A comma alone cannot join two ICs.", "Subordinators create dependent clauses.", "Conjunctive adverbs need stronger punctuation.", "Formula first, sound second."],
+      modifierTraps: ["dangling modifier after an introductory phrase", "misplaced modifier too far from the noun", "doing phrase attached to a non-doer", "done phrase attached to the wrong receiver", "comma separating subject and verb"],
+      modifierTake: ["Ask who performs the action in the modifier.", "The noun after an introductory modifier must fit logically.", "Modifiers should be near what they modify.", "Delete interruptions before checking the core sentence."],
+      logicTraps: ["choosing a transition by translation only", "confusing contrast with addition", "using because where a result word is needed", "choosing information that is true but irrelevant", "answering synthesis before reading the goal"],
+      logicTake: ["Summarize both sentences before choosing a transition.", "The relationship controls the word.", "Rhetorical synthesis is goal-first.", "Relevant information beats more information."]
+    };
+
+    const chapters = [
+      {
+        id: "overview",
+        title: "Course Overview | 课程总览",
+        label: "Core",
+        intro: "SAT Grammar 是一套结构判断系统。课堂上先教学生识别题型，再教他们按固定顺序判断 clause、modifier、agreement、logic。",
+        topics: [
+          T({
+            id: "course-logic",
+            title: "Teaching Flow | 教学总流程",
+            label: "Exam Strategy",
+            concept: "A SAT grammar question should be taught as a decision process, not as isolated grammar trivia.",
+            tests: "SAT 考学生是否能用结构和上下文做选择，而不是只凭语感或翻译。",
+            rules: ["Question type first", "Core sentence second", "Rule check third", "Context check last"],
+            examples: [
+              E("Basic", "Although the archaeologists mapped the site carefully.", "Although the archaeologists mapped the site carefully, several chambers remained unexplored.", "The wrong version is a fragment because the although-clause cannot stand alone. The correct version attaches the dependent clause to an independent clause. Formula: Although DC, IC."),
+              E("SAT-style", "The historian reviewed dozens of letters, the pattern of correspondence became clearer.", "The historian reviewed dozens of letters, and the pattern of correspondence became clearer.", "Both clauses are independent clauses. A comma alone creates a comma splice. Adding and creates a correct coordination structure. Formula: IC, FANBOYS IC."),
+              E("Trap", "Studying the migration records, several unexpected patterns were identified.", "Studying the migration records, the researchers identified several unexpected patterns.", "The wrong sentence makes patterns the implied doer of studying. The correct sentence places researchers after the modifier. SAT checks logical subject placement.")
+            ],
+            traps: ["starting with translation instead of structure", "choosing the shortest answer without checking grammar", "treating punctuation as a pause", "ignoring the sentence outside the underline"],
+            practice: P("The first excavation was brief ___ it revealed enough artifacts to justify a longer study.", [",", ";", ", but", "because"], "C", ["A creates a comma splice because both sides are independent clauses.", "B joins two independent clauses, but it does not show the contrast between brief and productive.", "C is correct: comma + but joins two independent clauses and expresses contrast. Formula: IC, FANBOYS IC.", "D makes the second clause a reason, but the sentence needs contrast, not cause."]),
+            teacher: "本节只建立课堂流程。之后每讲一个题型，都要求学生回到这个流程，而不是凭直觉选。",
+            takeaway: ["先判断题型。", "再找主干。", "标点看 clause，不看停顿。", "修饰语看逻辑主语。", "表达题看上下文目标。"]
+          })
+        ],
+        checklist: ["学生知道做题顺序。", "学生能解释为什么标点题先看 clause boundaries。"]
+      },
+      {
+        id: "question-types",
+        title: "SAT Grammar Question Types | 题型总览",
+        label: "Exam Strategy",
+        intro: "选项形态通常暴露题型。先看选项差异，可以决定解题路线。",
+        topics: [
+          T({
+            id: "question-types-topic",
+            title: "Question Type Recognition | 题型识别",
+            label: "Exam Strategy",
+            concept: "The answer choices tell students what kind of grammar decision they need to make.",
+            tests: "SAT 考学生是否能识别 boundary、agreement、modifier、transition、synthesis 等不同任务。",
+            rules: ["punctuation choices -> Boundaries", "verb choices -> Verb forms or agreement", "pronoun choices -> Antecedent agreement", "transition choices -> Logical relationship", "full-sentence choices -> Rhetorical purpose"],
+            examples: [
+              E("Basic", "The museum's collection of early photographs are expanding rapidly.", "The museum's collection of early photographs is expanding rapidly.", "The choices would likely differ in verb number. The subject is collection, not photographs. Formula: singular subject + singular verb."),
+              E("SAT-style", "The researchers expected a decline. Similarly, the measurements showed a sharp increase.", "The researchers expected a decline. However, the measurements showed a sharp increase.", "The wrong transition signals similarity, but the ideas contrast. The correct transition matches the relationship. SAT transition questions require context, not word translation."),
+              E("Trap", "The ceramic vessel, that was discovered near the river, changed historians' assumptions.", "The ceramic vessel, which was discovered near the river, changed historians' assumptions.", "The commas signal a nonessential relative clause. In standard SAT usage, which fits nonessential information; that usually introduces restrictive information without commas.")
+            ],
+            traps: ["not comparing answer choices first", "treating transition questions as vocabulary only", "solving synthesis without reading the goal", "missing that a verb choice may be agreement rather than tense"],
+            practice: P("Some early climate models underestimated regional variation. ___ newer models incorporate local data from thousands of monitoring stations.", ["For example,", "However,", "Therefore,", "Similarly,"], "B", ["A is wrong because the second sentence is not an example of underestimating variation.", "B is correct because the second sentence contrasts older models with newer, more detailed models.", "C is wrong because the newer models are not presented as a result of the older models' underestimation.", "D is wrong because the two sentences are not similar in direction."]),
+            teacher: "让学生先只看选项做题型分类。这个训练会明显减少乱选。",
+            takeaway: ["选项先于细读。", "标点题看 boundary。", "动词题找主语和时间。", "过渡题看关系。", "修辞综合先看目标。"]
+          })
+        ],
+        checklist: ["学生能从选项识别题型。", "学生知道每类题的第一步。"]
+      },
+      {
+        id: "boundaries",
+        title: "Boundaries | 句子边界",
+        label: "Core",
+        intro: "Boundaries 是 SAT Grammar 的地基。所有标点、连接词、补充语题都要先判断独立句和从属句。",
+        topics: [
+          boundaryTopic(),
+          linkingTopic(),
+          coordinationTopic(),
+          subordinationTopic(),
+          semicolonTopic(),
+          supplementsTopic(),
+          punctuationTopic()
+        ],
+        checklist: ["每个 clause 是否能独立成句？", "是否出现 comma splice 或 fragment？", "补充语是否成对标点？", "标点是否符合公式？"]
+      },
+      {
+        id: "fss",
+        title: "Form, Structure, and Sense | 形式、结构与语义",
+        label: "Core",
+        intro: "这一章检查句子内部是否自洽：动词、代词、名词、修饰语都必须和它们真正对应的对象匹配。",
+        topics: [
+          subjectVerbTopic(),
+          pronounTopic(),
+          verbFormsTopic(),
+          subjectModifierTopic(),
+          possessiveTopic()
+        ],
+        checklist: ["划掉插入修饰后找真正主语。", "代词必须有清楚先行词。", "动词形式要符合时间线和句子结构。", "修饰语必须靠近被修饰对象。", "名词先判断数量，再判断所有格。"]
+      },
+      {
+        id: "ideas",
+        title: "Expression of Ideas | 表达逻辑",
+        label: "Exam Strategy",
+        intro: "Expression of Ideas 是阅读逻辑题披着语法题外衣。学生要根据上下文关系和题目目标选择答案。",
+        topics: [
+          transitionsTopic(),
+          synthesisTopic()
+        ],
+        checklist: ["过渡题先概括前后句。", "不要只翻译 transition。", "修辞综合先读 goal。", "正确答案必须服务题目目标。"]
+      },
+      {
+        id: "sentence-structure",
+        title: "句子结构精讲 | Detailed Sentence Structure",
+        label: "Core",
+        intro: "这一部分按 PDF 第二部分精讲：句子成分、连接句子、状语、同位语、定语从句、平行、标点、动词代词名词、逻辑词、修辞综合。",
+        topics: [
+          sentenceComponentsTopic(),
+          basicSentenceTopic(),
+          connectingSentencesTopic(),
+          subordinatingConjunctionsTopic(),
+          adverbialsTopic(),
+          adverbialReductionTopic(),
+          logicalSubjectTopic(),
+          absoluteTopic(),
+          appositiveTopic(),
+          relativeClauseTopic(),
+          parallelTopic(),
+          otherPunctuationTopic(),
+          vpnTopic(),
+          logicalWordsTopic(),
+          synthesisReviewTopic()
+        ],
+        checklist: ["能标出主语、谓语、宾语、表语、状语、补语。", "能判断从属连词和复合句。", "能处理状语省略和逻辑主语。", "能解释同位语和定语从句标点。", "能检查平行结构和逻辑词。"]
+      },
+      coverageChapter()
+    ];
+
+    function boundaryTopic() {
+      return T({
+        id: "independent-dependent",
+        title: "Independent Clause / Dependent Clause | 独立句 / 从属句",
+        label: "Core",
+        concept: "An independent clause can stand alone; a dependent clause cannot.",
+        tests: "SAT 考学生是否能判断一个 clause 是否完整，从而避免 fragment、comma splice 和 run-on。",
+        rules: ["IC = subject + finite verb + complete thought", "DC = subordinator + subject + verb, but cannot stand alone", "DC alone = fragment"],
+        examples: [
+          E("Basic", "Although the marine biologist collected samples from three reefs.", "Although the marine biologist collected samples from three reefs, the initial results were inconclusive.", "The wrong version is a fragment because although creates a dependent clause. The correct version adds an independent clause. Formula: Although DC, IC."),
+          E("SAT-style", "The samples were contaminated, the researchers repeated the analysis.", "The samples were contaminated, so the researchers repeated the analysis.", "Both sides are independent clauses. A comma alone creates a comma splice. Adding so creates a correct coordination structure. Formula: IC, FANBOYS IC."),
+          E("Trap", "Because the museum expanded its collection of nineteenth-century photographs.", "Because the museum expanded its collection of nineteenth-century photographs, attendance increased.", "Because turns the first clause into a dependent clause. A dependent clause must attach to a main clause. SAT often tests this as a fragment.")
+        ],
+        traps: ["fragment after although", "fragment after because", "IC, IC comma splice", "assuming a long phrase is a sentence", "mistaking a participle phrase for a clause"],
+        practice: P("The team expected the ancient seeds to be too damaged for testing. ___ the samples had been stored in dry conditions, several still contained usable genetic material.", ["Although", "For example,", "Therefore,", "In addition,"], "A", ["A is correct because it creates a dependent clause that contrasts with the surprising main clause.", "B would introduce an example, but the second clause is not an example of the expectation.", "C signals result, but the usable material does not result from the expectation.", "D signals addition, not contrast."]),
+        teacher: "让学生把每个 clause 标成 IC 或 DC。只要学生不会标，就先不要讲复杂标点。",
+        takeaway: ["IC 可以独立成句。", "DC 不能单独成句。", "从属词会让句子降级。", "看到逗号先问两边是不是 IC。", "Formula: DC, IC / IC, FANBOYS IC."]
+      });
+    }
+
+    function linkingTopic() {
+      return T({
+        id: "linking-clauses",
+        title: "Linking Clauses | 连接分句",
+        label: "Core",
+        concept: "Clauses can be linked by punctuation, coordination, subordination, or relative clauses.",
+        tests: "SAT 考两个 clause 之间的连接方式是否合法，以及连接方式是否符合逻辑关系。",
+        rules: ["IC. IC", "IC; IC", "IC, FANBOYS IC", "Subordinator + DC, IC", "noun + who/which/that + clause"],
+        examples: [
+          E("Basic", "The city preserved the old theater, the restoration attracted new visitors.", "The city preserved the old theater; the restoration attracted new visitors.", "Both clauses are independent. A comma alone is a comma splice. A semicolon correctly joins related ICs. Formula: IC; IC."),
+          E("SAT-style", "The archive contains thousands of letters, however, many have never been digitized.", "The archive contains thousands of letters; however, many have never been digitized.", "However is a conjunctive adverb, not a FANBOYS conjunction. It cannot join two ICs with commas alone. Use a semicolon or period before however."),
+          E("Trap", "The device was inexpensive which made it useful in remote clinics.", "The device was inexpensive, which made it useful in remote clinics.", "The which-clause comments on the whole previous idea and is nonessential. A comma is needed before which. Without it, the sentence blurs the boundary.")
+        ],
+        traps: ["using however between two commas to join ICs", "using which without needed comma for nonessential information", "using semicolon before a phrase", "choosing a connector that changes the intended logic", "using comma alone between ICs"],
+        practice: P("The archive includes thousands of field notes from early botanists ___ many of those notes have never been cataloged.", [", however,", "; however,", "which", "because"], "B", ["A creates a comma splice because however cannot join two ICs with commas alone.", "B is correct: IC; however, IC.", "C would create an incomplete relative-clause structure and does not fit the meaning.", "D makes the second clause a reason, but the logic is contrast, not cause."]),
+        teacher: "每道连接题问两个问题：两边是不是完整句？两句之间是什么逻辑？",
+        takeaway: ["连接方式改变句子关系。", "However 不是 but。", "Which 从句要看是否 nonessential。", "Semicolon 两边通常都要 IC。", "先结构，后语义。"]
+      });
+    }
+
+    function coordinationTopic() {
+      return T({
+        id: "coordination",
+        title: "Coordination | 并列连接",
+        label: "Core",
+        concept: "Coordination joins equal grammatical units, including two independent clauses.",
+        tests: "SAT 考 FANBOYS 是否正确连接两个平等成分，尤其是 comma + FANBOYS + IC。",
+        rules: ["FANBOYS = for, and, nor, but, or, yet, so", "IC, FANBOYS IC", "word and word / phrase or phrase / clause but clause"],
+        examples: [
+          E("Basic", "The scientist analyzed the samples, the results were unexpected.", "The scientist analyzed the samples, and the results were unexpected.", "Both clauses are independent clauses. A comma alone creates a comma splice. Adding the coordinating conjunction and creates correct coordination. Formula: IC, FANBOYS IC."),
+          E("SAT-style", "The sculpture is fragile, it travels frequently for international exhibitions.", "The sculpture is fragile, yet it travels frequently for international exhibitions.", "The two independent clauses contrast. Yet is a coordinating conjunction, so comma + yet correctly joins them. Formula: IC, yet IC."),
+          E("Trap", "Although the material was inexpensive, but it proved durable in field tests.", "Although the material was inexpensive, it proved durable in field tests.", "Although already creates subordination and marks the contrast. Adding but creates a double connector, so the sentence has two words trying to do the same grammatical job. The correct sentence keeps although and removes but. SAT often tests although...but as an error.")
+        ],
+        traps: ["IC, IC", "because..., so...", "although..., but...", "using however as a coordinating conjunction", "forgetting comma before FANBOYS when joining two ICs"],
+        practice: P("A team of engineers tested a lightweight bridge material in heavy rain ___ the material retained most of its strength.", [", the material", ", and the material", "; and the material", "because the material"], "B", ["A creates a comma splice between two ICs.", "B is correct: comma + and joins two independent clauses.", "C is wrong because a semicolon should not be followed by and in this structure.", "D changes the second clause into a reason, but the sentence reports an additional result."]),
+        teacher: "强调 FANBOYS 是一个封闭清单。However、therefore、although、because 都不在里面。",
+        takeaway: ["Coordination 连接平等结构。", "两个 IC 用 comma + FANBOYS。", "不要 although...but。", "不要 because...so。", "However 不能当 but。"]
+      });
+    }
+
+    function subordinationTopic() {
+      return T({
+        id: "subordination",
+        title: "Subordination | 从属连接",
+        label: "Core",
+        concept: "Subordinating conjunctions turn independent clauses into dependent clauses.",
+        tests: "SAT 考 because, although, since, while, when, after, if 等如何把独立句降级成从句，以及从句是否依附主句。",
+        rules: ["Although/Because/When + DC, IC", "IC + because/when/if + DC", "DC alone = fragment", "Do not use although...but or because...so"],
+        examples: [
+          E("Basic", "Although the experiment was expensive.", "Although the experiment was expensive, the team continued the research.", "The wrong version is a fragment because although makes the clause dependent. The correct sentence attaches that dependent clause to a main clause. Formula: Although DC, IC."),
+          E("SAT-style", "The experiment was expensive, the team continued the research.", "Although the experiment was expensive, the team continued the research.", "The wrong version is a comma splice between two ICs. Adding although subordinates the first clause and expresses contrast. Formula: Although DC, IC."),
+          E("Trap", "Although the experiment was expensive, but the team continued the research.", "Although the experiment was expensive, the team continued the research.", "Although already marks the contrast. Adding but creates an unnecessary double connector. SAT treats this as a connector error.")
+        ],
+        traps: ["because..., so...", "although..., but...", "while..., and...", "fragment after although", "fragment after because", "using since when the meaning requires although"],
+        practice: P("The restoration project required more funding than the museum had expected ___ the museum continued the work because the damaged murals were historically significant.", ["although", "but", ",", "and"], "B", ["A would create a fragment-like dependent clause before another full clause unless the sentence were rewritten.", "B is correct because it coordinates two independent clauses with contrast: IC, but IC.", "C creates a comma splice.", "D signals addition, but the relationship is contrast."]),
+        teacher: "从属连词不是“加一个词”，而是改变 clause 等级。让学生说：这个 clause 现在还能不能单独站？",
+        takeaway: ["Dependent clause cannot stand alone.", "DC first usually takes a comma.", "Do not use both although and but.", "Do not use both because and so.", "Ask: Can this clause stand alone?"]
+      });
+    }
+
+    function semicolonTopic() {
+      return T({
+        id: "semicolons",
+        title: "Semicolons | 分号",
+        label: "Core",
+        concept: "A semicolon usually joins two closely related independent clauses.",
+        tests: "SAT 考分号左右是否都是完整句，以及分号是否被误用来连接短语或从句。",
+        rules: ["IC; IC", "IC; however, IC", "IC; therefore, IC", "not IC; phrase"],
+        examples: [
+          E("Basic", "The samples were small; still useful to the researchers.", "The samples were small; they were still useful to the researchers.", "The wrong version has a phrase after the semicolon, not an IC. The correct version gives the right side a subject and verb. Formula: IC; IC."),
+          E("SAT-style", "The artist used recycled glass; reflecting light in unusual ways.", "The artist used recycled glass; her sculptures reflected light in unusual ways.", "The wrong sentence places a participial phrase after a semicolon. A semicolon must join two independent clauses, so the right side needs its own subject and finite verb. The corrected version supplies her sculptures reflected. Formula: IC; IC."),
+          E("Trap", "The artist used recycled glass; reflecting light in unusual ways.", "The artist used recycled glass, reflecting light in unusual ways.", "The wrong sentence puts a participial phrase after a semicolon. A semicolon requires an independent clause on both sides. The correct version uses a comma to attach the participial phrase.")
+        ],
+        traps: ["semicolon + participial phrase", "semicolon + dependent clause", "semicolon before because-clause only", "semicolon between verb and object", "semicolon where colon is needed for explanation"],
+        practice: P("The carved stones were found near an ancient road ___ their arrangement suggests that the site once marked a boundary.", [", their", "; their", "; because their", ": their arrangement suggests"], "B", ["A creates a comma splice.", "B is correct because both sides are independent clauses.", "C makes the right side dependent after a semicolon, which is not the intended structure.", "D is possible only if the first clause sets up an explanation; here simple coordination is clearer and matches the sentence relationship."]),
+        teacher: "分号题别讲“高级感”。只讲左右两边能不能独立成句。",
+        takeaway: ["Semicolon is close to a period.", "Both sides should be ICs.", "Do not use semicolon before a phrase.", "Conjunctive adverbs often follow semicolons.", "Formula: IC; IC."]
+      });
+    }
+
+    function supplementsTopic() {
+      return T({
+        id: "supplements",
+        title: "Supplements | 补充语",
+        label: "Trap",
+        concept: "A supplement is extra information that can be removed without destroying the sentence core.",
+        tests: "SAT 最常考 essential vs nonessential、同位语、插入语、非限定性定语从句，以及前后标点是否匹配。",
+        rules: ["essential information = no commas", "nonessential information = commas / dashes / parentheses", "middle supplement = punctuation on both sides", "comma + dash mismatch = wrong"],
+        examples: [
+          E("Basic", "The telescope, a tool used to observe distant objects changed astronomy.", "The telescope, a tool used to observe distant objects, changed astronomy.", "The appositive a tool used to observe distant objects is nonessential. It appears in the middle of the sentence, so it needs punctuation on both sides. The wrong version has only the opening comma."),
+          E("SAT-style", "The telescope, a tool used to observe distant objects—changed astronomy.", "The telescope—a tool used to observe distant objects—changed astronomy.", "The wrong sentence opens the supplement with a comma but closes it with a dash. Middle supplements need matching punctuation. The correct version uses paired dashes."),
+          E("Trap", "The poet Li Bai, wrote during the Tang dynasty.", "The poet Li Bai wrote during the Tang dynasty.", "Li Bai is essential because it identifies which poet is meant. The comma incorrectly separates the subject from the verb. Essential appositive information usually takes no commas.")
+        ],
+        traps: ["one comma only", "comma + dash mismatch", "essential clause with commas", "nonessential clause without commas", "comma between subject and verb", "dash opened but not closed"],
+        practice: P("The James Webb Space Telescope ___ an instrument designed to observe infrared light ___ has allowed astronomers to study some of the earliest galaxies.", [", an instrument designed to observe infrared light,", " an instrument designed to observe infrared light", ", an instrument designed to observe infrared light—", "—an instrument designed to observe infrared light,"], "A", ["A is correct because the supplement is nonessential and is set off with matching commas.", "B fails to set off nonessential information.", "C mismatches comma and dash.", "D also mismatches dash and comma."]),
+        teacher: "做删除测试：删掉补充语后，主句是否完整？如果完整，再检查左右标点是否匹配。",
+        takeaway: ["Supplement = extra information.", "Delete test first.", "Middle supplement needs two marks.", "Marks must match.", "Essential information usually has no commas."]
+      });
+    }
+
+    function punctuationTopic() {
+      return T({
+        id: "punctuation",
+        title: "Punctuation | 标点系统",
+        label: "Core",
+        concept: "Punctuation marks show grammatical relationships; they are not decorations or pauses.",
+        tests: "SAT 考 comma, semicolon, colon, dash, period, no punctuation 的功能和限制。",
+        rules: ["Comma + FANBOYS: IC, and IC", "Semicolon: IC; IC", "Colon: IC: explanation/list/example", "Dash: set off or emphasize supplement", "No punctuation: subject-verb / verb-object / restrictive modifier"],
+        examples: [
+          E("Basic", "The scientist analyzed the samples, the results were unexpected.", "The scientist analyzed the samples; the results were unexpected.", "Both clauses are independent clauses. A comma alone creates a comma splice. A semicolon correctly joins the two ICs. Formula: IC; IC."),
+          E("SAT-style", "The exhibit included: a map, a diary, and a compass.", "The exhibit included a map, a diary, and a compass.", "A colon cannot separate the verb included from its direct objects. The correct sentence keeps the verb and object together. SAT often tests no punctuation in this position."),
+          E("Trap", "The curator's goal was clear the damaged manuscript needed immediate conservation.", "The curator's goal was clear: the damaged manuscript needed immediate conservation.", "The first clause introduces an explanation but lacks punctuation. A colon is correct because the left side is a complete sentence and the right side explains it. Formula: IC: explanation.")
+        ],
+        traps: ["comma splice", "colon between verb and object", "semicolon before a phrase", "dash mismatch", "comma between subject and verb", "punctuation inserted only because of a spoken pause"],
+        practice: P("The botanist's notes included three kinds of observations ___ soil conditions, flowering dates, and pollinator activity.", [",", ";", ":", "no punctuation"], "C", ["A creates a weak and unclear boundary before a list introduced by a complete clause.", "B is wrong because the right side is a list, not an IC.", "C is correct: the left side is an IC and the right side is a list.", "D misses the needed signal that a list follows."]),
+        teacher: "每个标点都讲“能做什么”和“不能做什么”。尤其训练 no punctuation。",
+        takeaway: ["Comma alone cannot join ICs.", "Colon needs a complete left side.", "Semicolon needs ICs on both sides.", "Dash pairs must match.", "No punctuation is often correct."]
+      });
+    }
+
+    function subjectVerbTopic() {
+      return T({
+        id: "subject-verb",
+        title: "Subject-Verb Agreement | 主谓一致",
+        label: "Core",
+        concept: "The verb agrees with the real subject, not with the nearest noun.",
+        tests: "SAT 考介词短语、同位语、定语从句等干扰下，学生能否找到真正主语。",
+        rules: ["singular subject + singular verb", "plural subject + plural verb", "cross out interrupting phrases", "each/every/either/neither often singular"],
+        examples: [
+          E("Basic", "The collection of maps are on display in the university library.", "The collection of maps is on display in the university library.", "The subject is collection, not maps. The phrase of maps interrupts the subject and verb. Formula: singular subject + singular verb."),
+          E("SAT-style", "The findings from the recent study suggests a new explanation for the species' migration.", "The findings from the recent study suggest a new explanation for the species' migration.", "The subject findings is plural. From the recent study is an interrupting phrase. SAT agreement questions often place a singular noun near the verb to distract students."),
+          E("Trap", "Each of the sculptures in the outdoor galleries are cleaned once a year.", "Each of the sculptures in the outdoor galleries is cleaned once a year.", "Each is singular even though sculptures is plural. The verb must agree with each. Formula: each + singular verb.")
+        ],
+        traps: ["nearest-noun agreement", "of-phrase distraction", "each/every with plural noun nearby", "relative clause between subject and verb", "compound subject mistaken as singular"],
+        practice: P("The series of murals painted along the train station's eastern wall ___ the neighborhood's history from the 1890s to the present.", ["depict", "depicts", "have depicted", "depicting"], "B", ["A agrees with murals, but the subject is series.", "B is correct because series is singular in this sentence.", "C is plural and does not agree with series.", "D is not a finite verb and would leave the sentence without a main verb."]),
+        teacher: "让学生划掉介词短语和插入语，再让主语和谓语见面。",
+        takeaway: ["Find the real subject.", "Ignore interrupting phrases.", "Nearest noun may be a trap.", "Each/every is usually singular.", "Verb must be finite and agree."]
+      });
+    }
+
+    function pronounTopic() {
+      return T({
+        id: "pronoun-antecedent",
+        title: "Pronoun-Antecedent Agreement | 代词先行词一致",
+        label: "Core",
+        concept: "A pronoun must clearly refer to a specific antecedent and agree with it in number.",
+        tests: "SAT 考 it/its/they/their/this/these 是否指代清楚、单复数是否匹配。",
+        rules: ["singular antecedent -> it/its", "plural antecedent -> they/their", "this/these often need a noun", "avoid ambiguous reference"],
+        examples: [
+          E("Basic", "The research team revised their schedule after the storm delayed fieldwork.", "The research team revised its schedule after the storm delayed fieldwork.", "Team is a singular collective noun here. The pronoun must match the singular antecedent. Formula: singular collective noun -> its."),
+          E("SAT-style", "The researchers adjusted its model after reviewing the satellite data.", "The researchers adjusted their model after reviewing the satellite data.", "Researchers is plural, so its is the wrong pronoun. Their agrees with the plural antecedent. SAT often separates the pronoun from its antecedent."),
+          E("Trap", "The policy affected several schools, and this angered parents.", "The policy affected several schools, and this decision angered parents.", "This alone can be vague because it may refer to the policy, the effect, or the situation. Adding a noun clarifies the reference. SAT prefers clear pronoun reference.")
+        ],
+        traps: ["singular collective noun with plural pronoun", "plural antecedent with its", "ambiguous this/that", "pronoun referring to a whole previous clause unclearly", "person mismatch such as one/they in formal context"],
+        practice: P("After the conservation committee reviewed the damaged paintings, ___ recommended that the museum limit light exposure in the gallery.", ["they", "it", "them", "its"], "B", ["A treats committee as plural, but the sentence presents it as a single body.", "B is correct because committee is a singular collective noun.", "C is an object pronoun and cannot serve as the subject.", "D is possessive and cannot function as the subject."]),
+        teacher: "每次看到代词都问：它指谁？这个对象是单数还是复数？是否有歧义？",
+        takeaway: ["Pronoun must have a clear antecedent.", "Number must match.", "This/that often need a noun.", "Collective nouns often act singular.", "Clarity beats brevity."]
+      });
+    }
+
+    function verbFormsTopic() {
+      return T({
+        id: "verb-forms",
+        title: "Verb Forms | 动词形式",
+        label: "Core",
+        concept: "Verb forms must fit the sentence's time, voice, and clause structure.",
+        tests: "SAT 考时态、语态、谓语/非谓语、句子是否缺谓语或多谓语。",
+        rules: ["each clause needs a finite verb", "tense follows timeline", "active/passive follows meaning", "parallel verbs match form"],
+        examples: [
+          E("Basic", "The scientist developing a new method for measuring soil moisture.", "The scientist developed a new method for measuring soil moisture.", "The wrong version has no finite verb. Developing is a participle, not the main verb. The correct version supplies a finite past-tense verb."),
+          E("SAT-style", "By 2010, the company expands its water-purification program into three countries.", "By 2010, the company had expanded its water-purification program into three countries.", "By 2010 marks a completed action before a past reference point. Had expanded correctly shows past perfect time. SAT verb-form questions often depend on time markers."),
+          E("Trap", "The samples were analyzed and revealing a consistent pattern.", "The samples were analyzed and revealed a consistent pattern.", "The verbs joined by and must be parallel. Were analyzed and revealing mixes a finite passive verb with a participle. The correct version uses two coordinated finite verbs.")
+        ],
+        traps: ["participle used as main verb", "unnecessary tense shift", "active/passive mismatch", "nonparallel verb forms", "double finite verbs in one clause"],
+        practice: P("In 1998, a report on urban heat islands ___ city planners to consider reflective roofing materials.", ["encourage", "encouraging", "encouraged", "has encouraged"], "C", ["A does not match the past time marker In 1998.", "B is not a finite verb and would leave the sentence incomplete.", "C is correct because the sentence describes a completed past action.", "D present perfect conflicts with the specific past time marker."]),
+        teacher: "动词题先问：这个句子有没有谓语？再问时间线和主动/被动。",
+        takeaway: ["Every clause needs a finite verb.", "Time markers matter.", "Do not confuse participles with verbs.", "Parallel verbs should match.", "Check active/passive meaning."]
+      });
+    }
+
+    function subjectModifierTopic() {
+      return T({
+        id: "subject-modifier",
+        title: "Subject-Modifier Placement | 主语修饰语位置",
+        label: "Trap",
+        concept: "A modifier must be placed next to the word it logically modifies.",
+        tests: "SAT 考 dangling modifier、misplaced modifier、句首分词短语的逻辑主语。",
+        rules: ["Doing..., doer + verb", "Done..., receiver + verb", "After/while doing..., same subject in main clause", "modifier should be near modified noun"],
+        examples: [
+          E("Basic", "Walking through the museum, the paintings impressed Maya.", "Walking through the museum, Maya was impressed by the paintings.", "The wrong sentence makes paintings the implied walkers. The correct sentence places Maya, the person walking, after the modifier. SAT tests logical subject placement."),
+          E("SAT-style", "After analyzing the soil samples, the results surprised the researchers.", "After analyzing the soil samples, the researchers were surprised by the results.", "The results did not analyze the samples. The researchers did. The correct sentence makes the logical subject explicit."),
+          E("Trap", "Built in 1920, tourists still visit the train station for its Art Deco details.", "Built in 1920, the train station still attracts tourists with its Art Deco details.", "Built in 1920 describes the station, not tourists. The corrected sentence places the modified noun immediately after the introductory modifier.")
+        ],
+        traps: shared.modifierTraps,
+        practice: P("Originally developed to track ocean temperatures, ___ now helps scientists monitor changes in global currents.", ["satellite data", "scientists use the satellite data", "the satellite data are used by scientists and", "monitoring global currents"], "A", ["A is correct because satellite data is what was originally developed.", "B makes scientists the modified subject, but scientists were not developed to track temperatures.", "C is grammatically awkward and creates coordination problems.", "D is a phrase, not a subject that can complete the sentence."]),
+        teacher: "逗号前的动作是谁做的？逗号后第一个核心名词必须回答得上。",
+        takeaway: shared.modifierTake
+      });
+    }
+
+    function possessiveTopic() {
+      return T({
+        id: "plural-possessive",
+        title: "Plural and Possessive Nouns | 名词复数与所有格",
+        label: "Core",
+        concept: "Noun endings show number, possession, or both.",
+        tests: "SAT 考普通复数、单数所有格、复数所有格、its/it's。",
+        rules: ["student = one", "students = plural", "student's = one student's", "students' = several students'", "its = possessive; it's = it is/has"],
+        examples: [
+          E("Basic", "The students essay on regional dialects was selected for publication.", "The student's essay on regional dialects was selected for publication.", "The sentence refers to one essay belonging to one student. The noun needs singular possessive form. Formula: singular noun + 's."),
+          E("SAT-style", "The two research teams conclusion differed only slightly.", "The two research teams' conclusions differed only slightly.", "Two teams is plural, and the conclusions belong to those teams. The correct form is plural possessive. Formula: plural noun ending in s + apostrophe."),
+          E("Trap", "The museum updated it's catalog after acquiring several photographs.", "The museum updated its catalog after acquiring several photographs.", "It's means it is or it has. The sentence needs the possessive its. SAT frequently tests this distinction.")
+        ],
+        traps: ["plural noun used where possessive is needed", "singular possessive used for plural owner", "it's used as possessive", "apostrophe added to ordinary plural", "students's instead of students'"],
+        practice: P("The two laboratories compared ___ results before submitting the paper to a medical journal.", ["laboratory's", "laboratories", "laboratories'", "laboratorys'"], "C", ["A is singular possessive and does not match two laboratories.", "B is plural but not possessive.", "C is correct: plural owner + apostrophe.", "D misspells the plural form."]),
+        teacher: "问两个问题：几个？属于谁？先数量，后所有格。",
+        takeaway: ["Plural is not possession.", "Possession needs apostrophe.", "Plural possessive usually ends s'.", "Its is possessive.", "It's means it is or it has."]
+      });
+    }
+
+    function transitionsTopic() {
+      return T({
+        id: "transitions",
+        title: "Transitions | 过渡词",
+        label: "Exam Strategy",
+        concept: "Transitions must match the logical relationship between ideas.",
+        tests: "SAT 考同向、转折、因果、举例、总结、顺序。",
+        rules: ["addition: moreover/furthermore", "contrast: however/by contrast", "result: therefore/consequently", "example: for example", "conclusion: overall", "sequence: later/subsequently"],
+        examples: [
+          E("Basic", "Early maps of the coastline were often inaccurate. Similarly, modern satellite images measure the shoreline precisely.", "Early maps of the coastline were often inaccurate. However, modern satellite images measure the shoreline precisely.", "The second sentence contrasts old inaccurate maps with precise modern images. Similarly falsely signals that the two ideas move in the same direction. However correctly marks contrast. Rule: choose the transition that matches the relationship between sentences."),
+          E("SAT-style", "The material is lightweight. However, it is inexpensive and easy to transport.", "The material is lightweight. Moreover, it is inexpensive and easy to transport.", "Both sentences list advantages of the material. However would signal contrast, but inexpensive and easy to transport continue the positive description. Moreover correctly signals addition. Rule: same-direction ideas need an additive transition."),
+          E("Trap", "The drainage system failed; because, the streets flooded.", "The drainage system failed; consequently, the streets flooded.", "Because introduces a cause clause and cannot be used as a conjunctive adverb here. The second clause is a result, so consequently fits. Formula: IC; therefore/consequently, IC.")
+        ],
+        traps: shared.logicTraps,
+        practice: P("Early studies of the mineral focused on its color and texture. ___ later analyses examined its chemical structure using high-resolution imaging.", ["For example,", "By contrast,", "Similarly,", "Subsequently,"], "D", ["A would introduce a specific example of the first sentence, but the second sentence describes a later stage of research.", "B signals contrast, but the relationship is chronological development.", "C signals similarity, not sequence.", "D is correct because later analyses occurred after early studies."]),
+        teacher: "遮住选项，让学生先用中文说出前后句关系，再选词。",
+        takeaway: shared.logicTake
+      });
+    }
+
+    function synthesisTopic() {
+      return T({
+        id: "rhetorical-synthesis",
+        title: "Rhetorical Synthesis | 修辞综合",
+        label: "Practice",
+        concept: "The goal controls which notes should be used and how they should be combined.",
+        tests: "SAT 考根据题目目标选择信息：introduce, support, compare, emphasize, conclude。",
+        rules: ["read the goal first", "choose relevant notes only", "introduce = broad context", "support = direct evidence", "compare = both items", "conclude = summarize"],
+        examples: [
+          E("Basic", "Goal: introduce the artist. The answer states only the price of one painting.", "Goal: introduce the artist. The answer identifies the artist's medium and major contribution.", "A price detail is too narrow for an introduction. An introduction should give broad context. SAT synthesis answers must serve the stated rhetorical goal."),
+          E("SAT-style", "Goal: compare two species. The answer describes only Species A's habitat.", "Goal: compare two species. The answer explains that Species A nests in dry grasslands, whereas Species B nests near wetlands.", "A comparison must include both items and the same basis of comparison. The correct answer names both species and compares habitat."),
+          E("Trap", "Goal: support the claim that the method is efficient. The answer gives the inventor's birthplace.", "Goal: support the claim that the method is efficient. The answer states that the method reduced processing time by 40 percent.", "Biographical information may be true but does not support efficiency. Direct evidence about time saved supports the claim.")
+        ],
+        traps: ["using true but irrelevant information", "choosing the longest answer", "comparing only one item", "introducing a new topic in a conclusion", "ignoring the verb in the goal"],
+        practice: P("A student wants to emphasize a difference between two archaeological sites. Site A contains pottery from the tenth century, while Site B contains pottery from the fourteenth century. To accomplish the goal, the student should write: ___", ["Both sites contain pottery fragments and stone tools.", "Site A dates to the tenth century, whereas Site B dates to the fourteenth century.", "The lead archaeologist has worked in the region since 2012.", "Several museums have displayed artifacts from the excavation."], "B", ["A gives a similarity, not a difference.", "B is correct because it compares the two sites on the same feature: date.", "C is background about a person, not a site difference.", "D is related to artifacts but does not compare the sites."]),
+        teacher: "先圈 goal 的动词，再把 notes 分成 useful / not useful。不要让学生先读所有笔记。",
+        takeaway: ["Goal first.", "Relevant notes only.", "Compare means both items.", "Support means evidence.", "Conclusion should not open a new topic."]
+      });
+    }
+
+    function sentenceComponentsTopic() {
+      return T({
+        id: "sentence-components",
+        title: "Sentence Components | 句子成分分析",
+        label: "Core",
+        concept: "Sentence components include subject, verb, object, complement, modifier, adjective phrase, adverbial, and appositive.",
+        tests: "SAT 考句子主干是否完整，以及修饰成分是否放在正确位置。",
+        rules: ["find finite verb first", "ask who/what for subject", "object follows transitive verb", "complement completes subject/object", "modifier describes noun/verb/clause"],
+        examples: [
+          E("Basic", "The result of the chemical analysis surprising the research team.", "The result of the chemical analysis surprised the research team.", "The wrong sentence lacks a finite verb. Surprising is a participle here. The correct sentence uses surprised as the main verb."),
+          E("SAT-style", "In the archive contains rare letters from several early civil rights organizers.", "The archive contains rare letters from several early civil rights organizers.", "A prepositional phrase cannot be the subject of contains. The corrected sentence makes archive the subject. Formula: subject + verb + object."),
+          E("Trap", "The committee considered the proposal was important.", "The committee considered the proposal important.", "After considered, the sentence needs an object plus object complement, not a full finite clause in this structure. Important describes proposal. SAT tests whether complements fit the verb pattern.")
+        ],
+        traps: ["prepositional phrase mistaken for subject", "participle mistaken for finite verb", "extra finite verb after object complement", "missing linking verb", "modifier mistaken for sentence core"],
+        practice: P("The discovery of pigments in the cave paintings ___ scholars to reconsider the artists' techniques.", ["leading", "lead", "led", "to lead"], "C", ["A is not a finite verb.", "B is present tense and does not fit the past discovery context.", "C is correct because the subject discovery needs a finite past-tense verb.", "D is an infinitive and would leave the sentence without a main verb."]),
+        teacher: "让学生先找谓语，再找主语。不要从第一个单词开始翻译。",
+        takeaway: ["Finite verb first.", "Subject answers who/what.", "Modifiers are not the core.", "Complement completes meaning.", "Long subject still needs a verb."]
+      });
+    }
+
+    function basicSentenceTopic() {
+      return T({
+        id: "basic-sentence-patterns",
+        title: "Basic Sentence Patterns | 句子基本结构",
+        label: "Core",
+        concept: "Every complete sentence needs a subject and a finite verb.",
+        tests: "SAT 考句子是否缺主语、缺谓语、或有不合法双谓语。",
+        rules: ["S + V", "S + V + O", "S + linking verb + complement", "S + V + object + object complement"],
+        examples: [
+          E("Basic", "The researchers analyzing hundreds of bird migration records.", "The researchers analyzed hundreds of bird migration records.", "The wrong sentence has a subject but no finite verb. Analyzing is a participle. The correct sentence supplies a finite verb."),
+          E("SAT-style", "The discovery of several fossils near the river challenging old theories about the region's settlement.", "The discovery of several fossils near the river challenged old theories about the region's settlement.", "The long subject discovery needs a main verb. Challenging is not finite in the wrong version. Challenged completes the sentence core."),
+          E("Trap", "The discovery challenged old theories were debated by archaeologists.", "The discovery challenged old theories that were debated by archaeologists.", "The wrong sentence has two finite verbs without a connector. The corrected sentence turns were debated into a relative clause modifying theories.")
+        ],
+        traps: ["long subject with no verb", "two finite verbs with no connector", "fragment beginning with a participle", "missing linking verb", "prepositional phrase used as subject"],
+        practice: P("The catalog of prints from the Harlem Renaissance ___ new attention to artists who had been overlooked for decades.", ["bringing", "brings", "to bring", "and bringing"], "B", ["A is a participle and cannot serve as the main verb.", "B is correct: catalog is singular and needs brings.", "C is an infinitive, not the main verb.", "D creates no complete predicate after the subject."]),
+        teacher: "把长句缩成最短主干：The catalog brings attention。",
+        takeaway: ["Every sentence needs S + finite V.", "Participles are not main verbs by themselves.", "Long modifiers do not complete the sentence.", "Avoid unconnected double verbs."]
+      });
+    }
+
+    function connectingSentencesTopic() {
+      return T({
+        id: "connecting-sentences",
+        title: "Connecting Sentences | 连接句子",
+        label: "Core",
+        concept: "Writers can connect sentences by punctuation, coordination, subordination, or reduction to a phrase.",
+        tests: "SAT 考连接方式是否符合结构和逻辑。",
+        rules: ["punctuation keeps clauses independent", "coordination keeps clauses equal", "subordination makes one clause dependent", "reduction turns a clause into a phrase"],
+        examples: [
+          E("Basic", "The route was long, it passed through several scenic valleys.", "The route was long, but it passed through several scenic valleys.", "The wrong version is a comma splice. The correct version uses comma + but to coordinate two contrasting ICs."),
+          E("SAT-style", "Because the route was long, and it passed through several scenic valleys.", "Although the route was long, it passed through several scenic valleys.", "The wrong sentence combines subordination with an unnecessary coordinating conjunction. The correct sentence uses although to express contrast and attaches the DC to an IC."),
+          E("Trap", "Long and scenic, travelers praised the route in their journals.", "Long and scenic, the route was praised by travelers in their journals.", "Long and scenic describes the route, not travelers. The wrong sentence creates a dangling modifier because the noun after the comma is not the thing being described. The corrected sentence places route after the introductory modifier. Rule: introductory adjective phrase, described noun + verb.")
+        ],
+        traps: ["IC, IC", "subordinator plus unnecessary FANBOYS", "reduced phrase attached to wrong noun", "connector that changes the intended meaning", "semicolon before dependent clause"],
+        practice: P("The first version of the map omitted several islands ___ a later version included them after sailors reported the error.", [",", ";", "although", ", but"], "D", ["A creates a comma splice.", "B is grammatically possible, but it does not mark the contrast as clearly as but in this context.", "C would make the first clause dependent and leave the logic awkward.", "D is correct: IC, but IC expresses contrast."]),
+        teacher: "问：我要让两个句子平等，还是让一个句子变成背景？",
+        takeaway: ["Connection choices encode logic.", "Coordination = equal.", "Subordination = one idea depends on another.", "Reduction creates modifier-placement risks."]
+      });
+    }
+
+    function subordinatingConjunctionsTopic() {
+      return T({
+        id: "subordinating-conjunctions",
+        title: "Subordinating Conjunctions / Complex Sentences | 从属连词 / 复合句",
+        label: "Core",
+        concept: "A complex sentence combines at least one dependent clause with an independent clause.",
+        tests: "SAT 考 because, although, since, while, when, after, if, unless 等引导的复合句是否完整、逻辑是否正确。",
+        rules: ["Because DC, IC", "IC because DC", "When DC, IC", "If DC, IC", "Although DC, IC"],
+        examples: [
+          E("Basic", "When the lecture on oral history ended.", "When the lecture on oral history ended, students asked questions about interview methods.", "When creates a dependent clause. The wrong version is a fragment. The correct version adds an independent clause."),
+          E("SAT-style", "Since the data were incomplete, and the team delayed publication of the report.", "Since the data were incomplete, the team delayed publication of the report.", "The wrong sentence adds and before the main clause even though since has already created a dependent clause. A dependent clause should attach directly to an independent clause. The corrected sentence follows the formula Since DC, IC."),
+          E("Trap", "While the device was small, and it was powerful enough for field use.", "While the device was small, it was powerful enough for field use.", "While already subordinates the first clause. Adding and before the main clause is unnecessary and ungrammatical in this structure. Formula: While DC, IC.")
+        ],
+        traps: ["when-clause fragment", "because-clause fragment", "although..., but...", "while..., and...", "if-clause with no main clause", "wrong logic: because where although is needed"],
+        practice: P("___ the first translation of the poem was popular, later scholars criticized it for ignoring several key images.", ["Because", "Although", "For example", "Therefore"], "B", ["A would make popularity the cause of criticism, which is not the intended relationship.", "B is correct because the sentence contrasts popularity with later criticism.", "C introduces an example, not a subordinate clause of contrast.", "D is a result transition and cannot introduce the dependent clause."]),
+        teacher: "复合句讲清主从等级：一个主句是核心，一个从句提供条件、时间、原因或让步。",
+        takeaway: ["Complex sentence = DC + IC.", "DC alone is fragment.", "Choose subordinator by logic.", "Avoid double connectors.", "Comma usually follows initial DC."]
+      });
+    }
+
+    function adverbialsTopic() {
+      return T({
+        id: "adverbials",
+        title: "Initial / Medial / Final Adverbials | 句首 / 句中 / 句末状语",
+        label: "Core",
+        concept: "Adverbials describe when, where, why, how, or under what condition an action occurs.",
+        tests: "SAT 考状语位置、逗号、必要/非必要信息和句子连贯。",
+        rules: ["initial adverbial, IC", "IC, interrupter, continues", "IC + final essential adverbial", "do not split verb from object"],
+        examples: [
+          E("Basic", "After the lecture on environmental history students asked questions.", "After the lecture on environmental history, students asked questions.", "The initial adverbial tells when the action occurred. A comma separates the introductory phrase from the main clause. Formula: Intro phrase, IC."),
+          E("SAT-style", "The study, in many ways changed how researchers interpreted the fossil record.", "The study, in many ways, changed how researchers interpreted the fossil record.", "The wrong sentence opens a medial interrupter with a comma but does not close it. In many ways is nonessential and interrupts the core sentence. The corrected sentence uses paired commas. Core: The study changed how researchers interpreted the fossil record."),
+          E("Trap", "The research team met, after the lecture on environmental history.", "The research team met after the lecture on environmental history.", "The final time phrase is essential to the meaning and does not interrupt the sentence. The comma creates an unnecessary break. SAT often rewards no punctuation.")
+        ],
+        traps: ["missing comma after long initial adverbial", "unnecessary comma before final essential adverbial", "one comma around medial interrupter", "comma between verb and object", "treating every pause as punctuation"],
+        practice: P("During the final week of the excavation ___ the team photographed each artifact before moving it to the laboratory.", [",", ";", ":", "no punctuation"], "A", ["A is correct because a long introductory adverbial is followed by a comma.", "B is wrong because the first part is not an independent clause.", "C is wrong because the first part does not introduce a list or explanation as an IC.", "D misses the standard comma after the introductory phrase."]),
+        teacher: "让学生判断状语的位置：句首、句中、句末。位置决定标点。",
+        takeaway: ["Adverbials answer when/where/why/how.", "Initial adverbials often take commas.", "Medial interrupters need two commas.", "Final essential adverbials often need no comma."]
+      });
+    }
+
+    function adverbialReductionTopic() {
+      return T({
+        id: "adverbial-reduction",
+        title: "Adverbial Reduction | 状语省略",
+        label: "Trap",
+        concept: "Reduced adverbial clauses omit a subject that must match the main subject.",
+        tests: "SAT 考 while doing / after doing / before doing 等省略结构的逻辑主语。",
+        rules: ["While doing X, subject does Y", "After doing X, subject does Y", "Done correctly, noun...", "implied subject = main subject"],
+        examples: [
+          E("Basic", "While reviewing the data, several errors were found in the original table.", "While reviewing the data, the researchers found several errors in the original table.", "The wrong sentence implies that errors were reviewing the data. The correct sentence makes researchers the subject. Formula: While doing X, doer does Y."),
+          E("SAT-style", "After testing the portable sensor, its battery life improved.", "After testing the portable sensor, engineers improved its battery life.", "The sensor did not test itself. Engineers tested it. The correct sentence supplies the logical subject after the introductory phrase."),
+          E("Trap", "Designed for young readers, parents praised the book's clear diagrams.", "Designed for young readers, the book received praise from parents for its clear diagrams.", "The wrong sentence makes parents the noun modified by Designed for young readers. Parents were not designed for young readers; the book was. The corrected sentence places book immediately after the modifier. Rule: Done..., receiver + verb.")
+        ],
+        traps: ["while doing attached to passive subject", "after doing attached to object rather than doer", "done phrase attached to wrong receiver", "introductory adjective phrase attached to wrong noun", "rewriting creates passive awkwardness without fixing logic"],
+        practice: P("While comparing the two manuscripts, ___ noticed that several passages appeared in a different order.", ["several passages were noticed by the historian", "the historian", "the order of several passages", "the manuscripts"], "B", ["A is wordy and makes the logical subject unclear.", "B is correct because the historian is the person comparing the manuscripts.", "C cannot compare manuscripts.", "D makes manuscripts the doer of comparing."]),
+        teacher: "把省略的主语补出来：While who was comparing? After who tested?",
+        takeaway: shared.modifierTake
+      });
+    }
+
+    function logicalSubjectTopic() {
+      return T({
+        id: "logical-subject",
+        title: "Logical Subject | 逻辑主语",
+        label: "Trap",
+        concept: "The logical subject is the noun that actually performs or receives the action implied by a modifier.",
+        tests: "SAT 考修饰语、分词短语和状语省略是否挂到正确名词上。",
+        rules: ["Doing -> doer", "Done -> receiver", "Adjective phrase -> described noun", "modifier should touch logical subject"],
+        examples: [
+          E("Basic", "Hungry after the long hike, the sandwiches tasted especially good.", "Hungry after the long hike, the hikers thought the sandwiches tasted especially good.", "Sandwiches cannot be hungry. The correct sentence places hikers after the modifier. The modifier's logical subject must be human here."),
+          E("SAT-style", "Covered in dust, the curator carefully cleaned the artifact.", "Covered in dust, the artifact was carefully cleaned by the curator.", "Covered in dust describes the artifact, not the curator. The wrong sentence places curator immediately after the modifier, incorrectly implying that the curator was covered in dust. The corrected sentence places artifact after the modifier. Formula: Done..., receiver + verb."),
+          E("Trap", "Using a microscope, the cells became visible in the thin slice of tissue.", "Using a microscope, the scientist made the cells visible in the thin slice of tissue.", "The wrong sentence makes cells the implied user of the microscope. Cells do not use tools; the scientist does. The corrected sentence places the logical subject after the modifier. Formula: Using X, doer + verb.")
+        ],
+        traps: shared.modifierTraps,
+        practice: P("Covered in a thin layer of volcanic ash, ___ remained unusually well preserved for centuries.", ["archaeologists examined the wooden tablets", "the wooden tablets", "the excavation team", "examining the wooden tablets"], "B", ["A makes archaeologists the thing covered in ash.", "B is correct because the wooden tablets were covered and preserved.", "C makes the team covered in ash and preserved.", "D is a phrase and cannot complete the sentence."]),
+        teacher: "每遇到句首修饰语，让学生问：谁 hungry？谁 covered？谁 using？",
+        takeaway: shared.modifierTake
+      });
+    }
+
+    function absoluteTopic() {
+      return T({
+        id: "absolute-construction",
+        title: "Absolute Construction | 独立主格",
+        label: "Trap",
+        concept: "An absolute construction has its own subject and modifies the whole sentence.",
+        tests: "SAT 可能考名词 + 分词/形容词结构是否完整表达背景或伴随情况。",
+        rules: ["noun + participle, IC", "noun + adjective, IC", "with + noun + participle", "absolute has its own logical subject"],
+        examples: [
+          E("Basic", "The weather improving.", "The weather improving, the field team resumed work at the site.", "The wrong version is a fragment because the absolute phrase has no main clause. The corrected sentence uses the absolute phrase as background and then provides an independent clause. Formula: noun + participle, IC."),
+          E("SAT-style", "The evidence considering, the committee approved the proposal.", "The evidence considered, the committee approved the proposal.", "Evidence is not doing the considering; it is being considered. The past participle considered is correct. Formula: noun + past participle, IC."),
+          E("Trap", "The sun setting behind the mountains.", "The sun setting behind the mountains, the hikers returned to camp.", "The wrong version is a fragment because it has no main clause. The correct version uses the absolute phrase as background and adds an independent clause.")
+        ],
+        traps: ["absolute phrase with no main clause", "active participle where passive participle is needed", "mistaking absolute construction for main clause", "unclear noun in absolute phrase", "comma missing after long absolute phrase"],
+        practice: P("The final measurements ___ the researchers submitted the report to the environmental agency.", ["completed,", "completing,", "were completed,", "complete,"], "A", ["A is correct: The final measurements completed is an absolute phrase giving background.", "B incorrectly makes measurements the doer of completing.", "C creates a full clause before another full clause without a connector.", "D is an adjective form that does not fit the intended completed action."]),
+        teacher: "这个结构较高级。重点不是让学生写，而是让学生不要误判为错误 fragment。",
+        takeaway: ["Absolute phrase has its own subject.", "It modifies the whole clause.", "It still needs a main clause nearby.", "Choose active/passive participle by meaning."]
+      });
+    }
+
+    function appositiveTopic() {
+      return T({
+        id: "appositives",
+        title: "Appositives | 同位语",
+        label: "Core",
+        concept: "An appositive renames or explains a noun.",
+        tests: "SAT 考句首、句中、句末、特殊形式、限定性同位语的标点。",
+        rules: ["nonessential appositive -> punctuation", "essential appositive -> no commas", "middle appositive -> punctuation on both sides", "delete test"],
+        examples: [
+          E("Basic", "Leavitt a skilled astronomer studied variable stars at the Harvard College Observatory.", "Leavitt, a skilled astronomer, studied variable stars at the Harvard College Observatory.", "A skilled astronomer is a nonessential appositive explaining Leavitt. It appears in the middle and needs punctuation on both sides. The main clause is Leavitt studied variable stars."),
+          E("SAT-style", "A skilled astronomer Leavitt studied variable stars at the Harvard College Observatory.", "A skilled astronomer, Leavitt studied variable stars at the Harvard College Observatory.", "The introductory appositive describes Leavitt and should be separated from the main clause. The comma marks the boundary between the appositive and the subject."),
+          E("Trap", "The poet, Li Bai, wrote during the Tang dynasty.", "The poet Li Bai wrote during the Tang dynasty.", "Li Bai is essential because it identifies which poet is meant. The commas incorrectly turn essential information into a supplement and separate the subject.")
+        ],
+        traps: ["no commas around nonessential appositive", "one comma only", "commas around essential name", "comma between subject and verb", "dash/comma mismatch"],
+        practice: P("The astronomer Henrietta Leavitt ___ a researcher at the Harvard College Observatory ___ developed a way to measure distances to stars.", [", a researcher at the Harvard College Observatory,", " a researcher at the Harvard College Observatory", ", a researcher at the Harvard College Observatory—", "—a researcher at the Harvard College Observatory,"], "A", ["A is correct because the appositive is nonessential and uses paired commas.", "B fails to set off the appositive.", "C mismatches comma and dash.", "D mismatches dash and comma."]),
+        teacher: "同位语讲两问：解释谁？删掉后主句是否完整？",
+        takeaway: ["Appositive renames a noun.", "Nonessential information needs punctuation.", "Essential names often need no commas.", "Middle appositive needs two marks.", "Use delete test."]
+      });
+    }
+
+    function relativeClauseTopic() {
+      return T({
+        id: "relative-clauses",
+        title: "Relative Clauses | 定语从句",
+        label: "Core",
+        concept: "A relative clause modifies a noun.",
+        tests: "SAT 考关系词辨析、限定/非限定、逗号和先行词。",
+        rules: ["who = people", "which = things/nonessential", "that = restrictive", "whose = possession", "where/when = place/time"],
+        examples: [
+          E("Basic", "The book, that won the award, sold quickly after the review appeared.", "The book that won the award sold quickly after the review appeared.", "That usually introduces a restrictive clause, which identifies the book. Restrictive clauses do not take commas. The wrong sentence incorrectly marks essential information as nonessential."),
+          E("SAT-style", "The device, that was portable, became popular among field researchers.", "The device, which was portable, became popular among field researchers.", "The commas mark the clause as nonessential. In standard SAT usage, that introduces restrictive information and should not be set off by commas. The corrected sentence uses which with paired commas. Formula: noun, which..., verb."),
+          E("Trap", "The laboratory where the theory was controversial published the report.", "The laboratory in which the theory was tested published the report.", "Where should refer to a physical location in relation to an action that happens there. A theory is tested in a laboratory; controversial describes the theory, not the location. The corrected version clarifies the relationship.")
+        ],
+        traps: ["that with commas", "which-clause without needed commas", "where used for abstract nouns", "whose avoided when possession is needed", "relative clause too far from noun"],
+        practice: P("The ceramic vessel ___ was found near the riverbank helped archaeologists date the settlement.", ["which", ", which,", "that", ", that,"], "C", ["A can be restrictive in some contexts, but SAT strongly prefers that for essential identification here.", "B makes the clause nonessential, but the sentence needs the clause to identify which vessel.", "C is correct because the clause is essential.", "D incorrectly uses that with commas."]),
+        teacher: "先判断从句是识别名词，还是补充说明。再选关系词和逗号。",
+        takeaway: ["Restrictive = no commas.", "Nonrestrictive = commas.", "That usually restrictive.", "Which often nonessential.", "Relative clause should stay near noun."]
+      });
+    }
+
+    function parallelTopic() {
+      return T({
+        id: "parallelism",
+        title: "Parallel Structure | 平行结构",
+        label: "Core",
+        concept: "Parallel items must match in grammatical form and logical category.",
+        tests: "SAT 考 and, but, or, not only/but also, either/or, 比较结构是否平行。",
+        rules: ["A, B, and C", "not only A but also B", "either A or B", "compare same type with same type"],
+        examples: [
+          E("Basic", "The course teaches reading, writing, and how to revise research papers.", "The course teaches reading, writing, and revising research papers.", "The wrong list mixes gerunds with a clause-like phrase. The correct list uses three gerunds. Formula: gerund, gerund, and gerund."),
+          E("SAT-style", "The program helps students to plan essays, revising drafts, and cite sources accurately.", "The program helps students to plan essays, to revise drafts, and to cite sources accurately.", "The items after helps students should match. The correct version uses three infinitives. SAT parallelism often hides the mismatch in a list."),
+          E("Trap", "The climate of City A is warmer than City B.", "The climate of City A is warmer than that of City B.", "The wrong comparison compares a climate with a city. The correct comparison compares one climate with another climate. Formula: compare same type with same type.")
+        ],
+        traps: ["gerund mixed with infinitive", "noun compared with clause", "climate compared with city", "not only phrase not matching but also phrase", "either/or items not parallel"],
+        practice: P("The workshop trained students in collecting oral histories, organizing archival sources, and ___ citations for a public database.", ["how they formatted", "formatting", "to format", "citations were formatted"], "B", ["A breaks the parallel gerund structure.", "B is correct: collecting, organizing, and formatting.", "C uses an infinitive that does not match the first two items.", "D creates a full clause inside the list."]),
+        teacher: "框出 and/but/or，再把左右结构对齐。",
+        takeaway: ["Parallel means same grammar job.", "Lists must match form.", "Comparisons must compare same type.", "Signal words reveal the structure.", "Shortest is not always parallel."]
+      });
+    }
+
+    function otherPunctuationTopic() {
+      return T({
+        id: "other-punctuation",
+        title: "Other Punctuation Uses | 标点符号其他用法",
+        label: "Core",
+        concept: "Some punctuation questions test whether no punctuation is needed.",
+        tests: "SAT 考连贯表达、句末标点、语序、不需要标点，以及主谓/动宾不能被标点切开。",
+        rules: ["subject verb = no comma", "verb object = no comma", "restrictive modifier = no comma", "end punctuation follows sentence purpose"],
+        examples: [
+          E("Basic", "The painting, that won the regional prize was restored by museum conservators.", "The painting that won the regional prize was restored by museum conservators.", "The that-clause identifies which painting is meant. Restrictive information should not be set off by a comma. The wrong comma breaks the subject phrase."),
+          E("SAT-style", "The researcher, discovered a rare mineral in the desert samples.", "The researcher discovered a rare mineral in the desert samples.", "A comma cannot separate the subject from its verb. The correct answer uses no punctuation. SAT often tests unnecessary punctuation."),
+          E("Trap", "The museum displayed: rare maps from three nineteenth-century expeditions.", "The museum displayed rare maps from three nineteenth-century expeditions.", "A colon cannot separate a verb from its direct object. Displayed must connect directly to rare maps. No punctuation is correct.")
+        ],
+        traps: ["comma between subject and verb", "colon between verb and object", "comma before restrictive that-clause", "unnecessary punctuation after preposition", "punctuation based on spoken pause"],
+        practice: P("The anthropologist ___ documented the community's weaving techniques in a series of detailed field notes.", [",", ";", ":", "no punctuation"], "D", ["A incorrectly separates the subject from the verb.", "B cannot appear between subject and verb.", "C cannot introduce a verb phrase here.", "D is correct because no punctuation should separate subject and verb."]),
+        teacher: "训练学生接受 no punctuation。很多 SAT 标点题正确答案是删掉标点。",
+        takeaway: ["No punctuation is an answer.", "Do not split subject and verb.", "Do not split verb and object.", "Restrictive modifiers usually need no commas.", "Punctuation must mark structure."]
+      });
+    }
+
+    function vpnTopic() {
+      return T({
+        id: "verbs-pronouns-nouns",
+        title: "Verbs, Pronouns, Nouns | 动词、代词、名词",
+        label: "Core",
+        concept: "Verb, pronoun, and noun forms must match the sentence's structure and meaning.",
+        tests: "SAT 综合考主谓一致、时态、代词一致、名词复数和所有格。",
+        rules: ["verb agrees with subject", "pronoun agrees with antecedent", "noun form matches number/possession", "tense follows context"],
+        examples: [
+          E("Basic", "The maps, stored in a climate-controlled room, was preserved for future research.", "The maps, stored in a climate-controlled room, were preserved for future research.", "The subject maps is plural. The interrupting phrase does not change the subject. The verb must be plural."),
+          E("SAT-style", "The company updated it's policy after reviewing safety reports.", "The company updated its policy after reviewing safety reports.", "It's means it is or it has. The sentence needs the possessive its. SAT often tests apostrophe errors in pronouns."),
+          E("Trap", "The research team revised their plan after the first trial failed.", "The research team revised its plan after the first trial failed.", "Team is treated as a singular collective noun. The pronoun should be its. The wrong version shifts to plural agreement.")
+        ],
+        traps: ["nearest noun controls verb", "it's used as possessive", "collective noun with plural pronoun", "plural noun missing apostrophe", "specific past time with present perfect"],
+        practice: P("The files in the archive ___ cataloged last year after the library received a preservation grant.", ["was", "were", "is", "has been"], "B", ["A does not agree with plural files.", "B is correct: files is plural and last year calls for past tense.", "C is present tense and does not fit last year.", "D is present perfect and conflicts with the specific past time marker."]),
+        teacher: "这是综合复习题型。先找主干，再检查具体词形。",
+        takeaway: ["Find subject for verb.", "Find antecedent for pronoun.", "Check number before possessive.", "Time markers control tense.", "Interruptions are distractions."]
+      });
+    }
+
+    function logicalWordsTopic() {
+      return T({
+        id: "logical-words",
+        title: "Logical Words | 逻辑词",
+        label: "Exam Strategy",
+        concept: "Logical words signal the relationship between ideas.",
+        tests: "SAT 考转折、因果、递进、举例、总结、顺承。",
+        rules: ["addition: furthermore", "contrast: however", "cause-effect: consequently", "example: for instance", "sequence: subsequently"],
+        examples: [
+          E("Basic", "The first trial failed. Similarly, the second trial succeeded.", "The first trial failed. However, the second trial succeeded.", "Failed and succeeded are contrasting outcomes. Similarly incorrectly tells the reader that the outcomes are alike. However correctly signals contrast. Rule: choose a transition based on the relationship, not the word's familiarity."),
+          E("SAT-style", "The drainage system failed; because, the street flooded after the storm.", "The drainage system failed; consequently, the street flooded after the storm.", "Because introduces a cause clause and cannot function as a result transition. Consequently correctly signals the result. Formula: IC; consequently, IC."),
+          E("Trap", "The researcher found a pattern in the data. For example, she revised the study's conclusion.", "The researcher found a pattern in the data. Therefore, she revised the study's conclusion.", "Revising the conclusion is a result of finding the pattern, not an example of the pattern. Therefore fits the cause-effect relationship.")
+        ],
+        traps: ["example word for result relationship", "similarity word for contrast", "because used as transition", "therefore used for example", "sequence word used for cause"],
+        practice: P("The first survey included only urban households. ___ the follow-up survey included rural households as well.", ["For instance,", "By contrast,", "Consequently,", "Similarly,"], "B", ["A would introduce an example, but the second sentence contrasts the scope of the surveys.", "B is correct because urban-only contrasts with urban plus rural.", "C signals result, which is not stated.", "D signals similarity, but the surveys differ."]),
+        teacher: "逻辑词题让学生先写关系：same, contrast, cause, example, conclusion, sequence。",
+        takeaway: shared.logicTake
+      });
+    }
+
+    function synthesisReviewTopic() {
+      return T({
+        id: "rhetorical-synthesis-structure",
+        title: "Rhetorical Synthesis Review | 修辞综合复习",
+        label: "Practice",
+        concept: "Rhetorical synthesis requires selecting notes that fulfill a stated purpose.",
+        tests: "SAT 考根据目标整合信息，而不是尽可能塞入最多事实。",
+        rules: ["goal first", "use relevant notes only", "support = evidence", "compare = both items", "conclude = no new topic"],
+        examples: [
+          E("Basic", "Goal: give a broad introduction. The answer lists the object's exact weight and storage temperature.", "Goal: give a broad introduction. The answer identifies the object and explains why it matters to researchers.", "Exact measurements are too narrow for an introduction because they assume the topic is already established. A broad introduction should name the topic and signal its significance. SAT synthesis answers must match the stated rhetorical purpose, not merely include true information."),
+          E("SAT-style", "Goal: support a claim that urban trees reduce heat. The answer names the botanist who led the study.", "Goal: support a claim that urban trees reduce heat. The answer states that shaded streets were several degrees cooler than unshaded streets.", "A researcher's name may be true but does not support the claim. Temperature evidence directly supports the claim."),
+          E("Trap", "Goal: compare two murals. The answer describes only the first mural's colors.", "Goal: compare two murals. The answer states that the first mural uses muted colors, whereas the second uses bright geometric patterns.", "A comparison must include both items and the same basis of comparison. The correct answer compares color/design features of both murals.")
+        ],
+        traps: ["true but irrelevant note", "one item in compare task", "new evidence in conclusion", "too narrow for introduction", "answer does not match task verb"],
+        practice: P("A student is concluding a paragraph about the benefits of urban trees. The paragraph explains that trees shade sidewalks and absorb pollutants. To conclude the paragraph, the student should write: ___", ["Some trees in the city are more than fifty years old.", "Urban trees can lower street temperatures and improve air quality.", "The city council met on Tuesday to discuss transportation.", "A botanist who studied the trees was born in 1975."], "B", ["A is a detail, not a conclusion about benefits.", "B is correct because it summarizes two benefits from the paragraph: cooling and cleaner air.", "C shifts to an unrelated topic.", "D gives biography that does not conclude the paragraph."]),
+        teacher: "把所有 notes 标成 useful / not useful。正确答案不一定最长。",
+        takeaway: ["Read goal first.", "Use only relevant information.", "Match the task verb.", "Compare requires both items.", "Conclusion should summarize."]
+      });
+    }
+
+    function coverageChapter() {
+      return {
+        id: "pdf-coverage",
+        title: "PDF Coverage Map | PDF 目录覆盖表",
+        label: "Exam Strategy",
+        intro: "按 PDF 目录点对应网页 section，便于备课检查。",
+        coverage: [
+          ["考点 1.1 Boundaries", "Boundaries chapter", "IC/DC, linking clauses, coordination, subordination, semicolons, supplements, punctuation"],
+          ["Linking clauses", "Linking Clauses; Connecting Sentences", "标点、并列、从属、关系从句"],
+          ["Subordination", "Subordination; Subordinating Conjunctions", "because, although, since, while, when, after, if"],
+          ["Supplements", "Supplements; Appositives; Relative Clauses", "essential/nonessential, paired punctuation"],
+          ["Punctuation", "Punctuation; Other Punctuation Uses", "comma, semicolon, colon, dash, period, no punctuation"],
+          ["考点 1.2 Form, Structure, Sense", "FSS chapter", "agreement, verb forms, modifier placement, possessives"],
+          ["Subject-verb agreement", "Subject-Verb Agreement", "真正主语和谓语一致"],
+          ["Pronoun-antecedent agreement", "Pronoun-Antecedent Agreement", "代词和先行词一致"],
+          ["Verb forms", "Verb Forms", "时态、语态、谓语/非谓语"],
+          ["Subject-modifier placement", "Subject-Modifier Placement; Logical Subject", "dangling/misplaced modifier"],
+          ["Plural and possessive nouns", "Plural and Possessive Nouns", "复数、所有格、its/it's"],
+          ["考点 2.1 Transitions", "Transitions; Logical Words", "同向、转折、因果、举例、总结、顺序"],
+          ["考点 2.2 Rhetorical Synthesis", "Rhetorical Synthesis", "根据目标筛选信息"],
+          ["Chapter 1 句子基本结构", "Sentence Components; Basic Sentence Patterns", "主语、谓语、宾语、表语、补语"],
+          ["Chapter 2 连接句子", "Connecting Sentences", "标点、并列、从属、变短语"],
+          ["Chapter 3 状语", "Adverbials; Adverbial Reduction; Logical Subject; Absolute Construction", "句首、句中、句末状语，省略，逻辑主语，独立主格"],
+          ["Chapter 4 同位语", "Appositives", "句首、句中、句末、特殊形式、限定性同位语"],
+          ["Chapter 5 定语", "Relative Clauses", "关系词、限定/非限定、特殊结构"],
+          ["Chapter 6 平行结构", "Parallel Structure", "and, but, or, 比较结构"],
+          ["Chapter 7 标点符号其他用法", "Other Punctuation Uses", "连贯表达、句末标点、语序"],
+          ["Chapter 8 动词、代词、名词", "Verbs, Pronouns, Nouns; FSS chapter", "主谓一致、时态、代词、名词所有格"],
+          ["Chapter 9 逻辑词", "Logical Words", "逻辑关系判断"],
+          ["Chapter 10 修辞综合", "Rhetorical Synthesis", "信息选择与整合"]
+        ],
+        checklist: ["PDF 每个目录点都有对应网页 section。", "备课时先看 coverage map，再进入具体章节。"]
+      };
+    }
+
+    function T({id, title, label, concept, tests, rules, examples, traps, practice, teacher, takeaway}) {
+      return { id, title, label, concept, tests, rules, examples, traps, practice, teacher, takeaway };
+    }
+    function E(type, wrong, correct, why) { return { type, wrong, correct, why }; }
+    function P(stem, choices, answer, explanations) { return { stem, choices, answer, explanations }; }
+
+    function esc(str) {
+      return String(str).replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#039;" }[ch]));
+    }
+    function labelClass(label) {
+      if (label === "Trap") return "trap";
+      if (label === "Exam Strategy") return "strategy";
+      if (label === "Practice") return "practice-tag";
+      return "core";
+    }
+    function trapExampleFor(text, topicTitle) {
+      const key = `${text} ${topicTitle}`.toLowerCase();
+      const samples = [
+        [/comma splice|ic, ic|comma alone/, ["The curator examined the manuscript, the ink had faded significantly.", "The curator examined the manuscript; the ink had faded significantly."]],
+        [/run-on|without punctuation|unconnected double verbs|two finite verbs/, ["The excavation ended the team cataloged the artifacts overnight.", "The excavation ended, and the team cataloged the artifacts overnight."]],
+        [/fragment|dc alone|dependent|although|because|when-clause|if-clause/, ["Although the survey included hundreds of households.", "Although the survey included hundreds of households, the results were still limited."]],
+        [/because.*so|because\.\.\., so/, ["Because the drainage system failed, so the street flooded.", "Because the drainage system failed, the street flooded."]],
+        [/although.*but|although\.\.\., but/, ["Although the material was inexpensive, but it proved durable.", "Although the material was inexpensive, it proved durable."]],
+        [/while.*and|while\.\.\., and/, ["While the device was small, and it produced accurate readings.", "While the device was small, it produced accurate readings."]],
+        [/however|conjunctive adverb/, ["The archive is extensive, however, many files remain uncataloged.", "The archive is extensive; however, many files remain uncataloged."]],
+        [/semicolon.*phrase|semicolon \+ participial|semicolon before a phrase|semicolon followed by a phrase/, ["The artist used recycled glass; reflecting light in unusual patterns.", "The artist used recycled glass, reflecting light in unusual patterns."]],
+        [/colon between verb and object|verb and object|verb: object/, ["The exhibit included: maps, letters, and photographs.", "The exhibit included maps, letters, and photographs."]],
+        [/subject and verb|comma between subject and verb/, ["The researcher, discovered a rare mineral in the samples.", "The researcher discovered a rare mineral in the samples."]],
+        [/dash mismatch|comma \+ dash|one comma|paired punctuation|opened but not closed|mismatch/, ["The telescope, a tool for observing distant objects—changed astronomy.", "The telescope—a tool for observing distant objects—changed astronomy."]],
+        [/essential|restrictive|that with commas|commas around essential/, ["The painting, that won the prize, was restored.", "The painting that won the prize was restored."]],
+        [/nonessential|which-clause|which with commas|nonrestrictive/, ["The telescope which was launched in 2021 has transformed astronomy.", "The telescope, which was launched in 2021, has transformed astronomy."]],
+        [/nearest noun|of-phrase|subject-verb|each\/every|each|every/, ["The collection of maps are stored in the archive.", "The collection of maps is stored in the archive."]],
+        [/collective|pronoun|antecedent|ambiguous this|singular.*plural|plural pronoun/, ["The research team revised their schedule after the storm.", "The research team revised its schedule after the storm."]],
+        [/it's|its|apostrophe|possessive|plural owner|students's/, ["The museum updated it's catalog after the acquisition.", "The museum updated its catalog after the acquisition."]],
+        [/participle.*main verb|finite verb|missing.*verb|long subject with no verb/, ["The discovery of pigments in the cave paintings challenging old theories.", "The discovery of pigments in the cave paintings challenged old theories."]],
+        [/tense|time marker|present perfect|past time/, ["In 1998, the report has changed the debate.", "In 1998, the report changed the debate."]],
+        [/active\/passive|passive|receiver/, ["The evidence considering, the committee approved the proposal.", "The evidence considered, the committee approved the proposal."]],
+        [/dangling|misplaced|modifier|logical subject|doing|done|using|covered|hungry|introductory/, ["Using a microscope, the cells became visible.", "Using a microscope, the scientist made the cells visible."]],
+        [/gerund|infinitive|parallel|not only|either\/or|comparison|same type/, ["The workshop focused on collecting data, organizing notes, and to draft conclusions.", "The workshop focused on collecting data, organizing notes, and drafting conclusions."]],
+        [/transition|contrast|addition|cause|example|therefore|similarly|for example|sequence|logic/, ["The first trial failed. Similarly, the second trial succeeded.", "The first trial failed. However, the second trial succeeded."]],
+        [/true but irrelevant|goal|synthesis|compare|support|conclusion|introduction|longest answer/, ["Goal: compare two murals. The answer describes only the first mural's colors.", "Goal: compare two murals. The answer contrasts the first mural's muted colors with the second mural's bright geometric patterns."]]
+      ];
+      const found = samples.find(([pattern]) => pattern.test(key));
+      return found ? { wrong: found[1][0], correct: found[1][1] } : {
+        wrong: "The historian reviewed the letters, the pattern became clearer.",
+        correct: "The historian reviewed the letters, and the pattern became clearer."
+      };
+    }
+    function renderTrap(text, topicTitle) {
+      const sample = trapExampleFor(text, topicTitle);
+      return `<li class="trap-item">
+        <div class="trap-name">${esc(text)}</div>
+        <div class="trap-example">
+          <div class="wrong">Wrong: ${esc(sample.wrong)}</div>
+          <div class="correct">Correct: ${esc(sample.correct)}</div>
+        </div>
+      </li>`;
+    }
+    function render() {
+      const toc = document.getElementById("toc");
+      const content = document.getElementById("content");
+      toc.innerHTML = chapters.map(ch => {
+        const topicLinks = (ch.topics || []).map(t => `<a class="topic-link" href="#${t.id}">${esc(t.title)}</a>`).join("");
+        return `<a class="chapter-link" href="#${ch.id}">${esc(ch.title)}</a>${topicLinks}`;
+      }).join("");
+      content.innerHTML = chapters.map(ch => {
+        const topicHtml = (ch.topics || []).map(renderTopic).join("");
+        const coverageHtml = ch.coverage ? renderCoverage(ch.coverage) : "";
+        const checklist = ch.checklist ? `<div class="checklist"><h3>Exam Checklist | 考场检查清单</h3><ul>${ch.checklist.map(item => `<li>${esc(item)}</li>`).join("")}</ul></div>` : "";
+        return `<section class="chapter" id="${ch.id}" data-title="${esc(ch.title)}">
+          <div class="chapter-head">
+            <div><h2>${esc(ch.title)}</h2><p class="lede">${esc(ch.intro)}</p></div>
+            <div class="badge-row"><span class="badge ${labelClass(ch.label)}">${esc(ch.label)}</span></div>
+          </div>
+          ${topicHtml}${coverageHtml}${checklist}
+        </section>`;
+      }).join("");
+    }
+    function renderTopic(t) {
+      const rules = t.rules.map(f => `<span class="formula">${esc(f)}</span>`).join("");
+      const examples = t.examples.map(e => {
+        const typeClass = e.type.toLowerCase().replace(/[^a-z]+/g, "-").replace(/^-|-$/g, "");
+        const cardClass = typeClass === "trap" ? "trap-example-card" : typeClass;
+        return `<div class="example-card ${cardClass}">
+        <div class="example-label">${esc(e.type)} example</div>
+        <div class="example-section-title">Wrong</div>
+        <div class="wrong">${esc(e.wrong)}</div>
+        <div class="example-section-title">Correct</div>
+        <div class="correct">${esc(e.correct)}</div>
+        <div class="example-section-title">Why it works</div>
+        <div class="why">${esc(e.why)}</div>
+      </div>`;
+      }).join("");
+      const choices = t.practice.choices.map((c, i) => {
+        const letter = String.fromCharCode(65 + i);
+        return `<button class="choice" type="button" data-choice="${letter}" data-answer="${esc(t.practice.answer)}"><strong>${letter}.</strong> ${esc(c)}</button>`;
+      }).join("");
+      const explanations = t.practice.explanations.map((x, i) => `<li><strong>${String.fromCharCode(65 + i)}:</strong> ${esc(x)}</li>`).join("");
+      return `<article class="topic" id="${t.id}" data-search="${esc((t.title + " " + t.concept + " " + t.tests + " " + t.rules.join(" ") + " " + t.traps.join(" ")).toLowerCase())}">
+        <div class="topic-title">
+          <h3>${esc(t.title)}</h3>
+          <div class="badge-row"><span class="badge ${labelClass(t.label)}">${esc(t.label)}</span><span class="badge practice-tag">Practice</span></div>
+        </div>
+        <div class="teaching-step"><h4>1. Concept | 概念</h4><p>${esc(t.concept)}</p></div>
+        <div class="teaching-step"><h4>2. SAT tests what | SAT 考什么</h4><p>${esc(t.tests)}</p></div>
+        <div class="teaching-step"><h4>3. Rules | 规则</h4><div class="rules">${rules}</div></div>
+        <div class="teaching-step"><h4>4. Examples | 例子</h4><div class="examples">${examples}</div></div>
+        <div class="teaching-step"><h4>5. Common Traps | 易错点</h4><ul class="trap-list">${t.traps.map(x => renderTrap(x, t.title)).join("")}</ul></div>
+        <div class="teaching-step practice-box"><h4>6. Mini SAT Question | 练习</h4><p>${esc(t.practice.stem)}</p><div class="answer-grid">${choices}</div></div>
+        <div class="teaching-step answer-step" aria-live="polite"><h4>7. Answer Explanation | 解析</h4><p class="answer-status"></p><p><strong>Answer: ${esc(t.practice.answer)}</strong></p><ol>${explanations}</ol></div>
+        <details><summary>8. Teacher Notes | 教师讲法</summary><p>${esc(t.teacher)}</p></details>
+        <div class="summary-box"><h4>9. Quick Summary | 快速总结</h4><ul>${t.takeaway.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>
+      </article>`;
+    }
+    function renderCoverage(rows) {
+      return `<table class="coverage"><thead><tr><th>PDF 目录点</th><th>网页对应 section</th><th>覆盖内容</th></tr></thead><tbody>${rows.map(r => `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join("")}</tbody></table>`;
+    }
+    function setupSearch() {
+      const input = document.getElementById("search");
+      const meta = document.getElementById("searchMeta");
+      input.addEventListener("input", () => {
+        const q = input.value.trim().toLowerCase();
+        let visible = 0;
+        document.querySelectorAll(".topic").forEach(card => {
+          const hit = !q || card.dataset.search.includes(q);
+          card.classList.toggle("hidden", !hit);
+          if (hit) visible += 1;
+        });
+        document.querySelectorAll(".chapter").forEach(ch => {
+          const topics = ch.querySelectorAll(".topic");
+          if (!topics.length) return;
+          const anyVisible = Array.from(topics).some(t => !t.classList.contains("hidden"));
+          ch.style.display = anyVisible || !q ? "" : "none";
+        });
+        meta.textContent = q ? `Showing ${visible} matching topics` : "Showing all topics";
+      });
+    }
+    function setupPracticeClicks() {
+      document.querySelectorAll(".choice").forEach(button => {
+        button.addEventListener("click", () => {
+          const topic = button.closest(".topic");
+          const selected = button.dataset.choice;
+          const answer = button.dataset.answer;
+          const choices = topic.querySelectorAll(".choice");
+          choices.forEach(choice => {
+            choice.disabled = true;
+            if (choice.dataset.choice === answer) choice.classList.add("is-correct");
+          });
+          if (selected !== answer) button.classList.add("is-wrong");
+          const answerStep = topic.querySelector(".answer-step");
+          const status = topic.querySelector(".answer-status");
+          status.textContent = selected === answer
+            ? `Correct. ${selected} is the best answer.`
+            : `Not quite. You chose ${selected}; the best answer is ${answer}.`;
+          answerStep.classList.add("is-visible");
+        });
+      });
+    }
+    render();
+    setupSearch();
+    setupPracticeClicks();
+  </script>
+</body>
+</html>
