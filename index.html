@@ -145,6 +145,16 @@
     .toc a:hover { background: #f1f5f9; color: var(--ink); }
     .chapter-link { margin-top: 8px; color: var(--ink) !important; font-weight: 900; }
     .topic-link { padding-left: 18px !important; }
+    .toc a.active {
+      background: var(--soft-strategy);
+      color: var(--strategy);
+      font-weight: 900;
+      box-shadow: inset 4px 0 0 var(--strategy);
+    }
+    .toc a.active-parent {
+      background: #f5f8fc;
+      color: var(--ink) !important;
+    }
     .chapter {
       margin-bottom: 24px;
       padding: 28px;
@@ -1293,8 +1303,7 @@
         <div class="teaching-step"><h4>5. Common Traps | 易错点</h4><ul class="trap-list">${t.traps.map(x => renderTrap(x, t.title)).join("")}</ul></div>
         <div class="teaching-step practice-box"><h4>6. Mini SAT Question | 练习</h4><p>${esc(t.practice.stem)}</p><div class="answer-grid">${choices}</div></div>
         <div class="teaching-step answer-step" aria-live="polite"><h4>7. Answer Explanation | 解析</h4><p class="answer-status"></p><p><strong>Answer: ${esc(t.practice.answer)}</strong></p><ol>${explanations}</ol></div>
-        <details><summary>8. Teacher Notes | 教师讲法</summary><p>${esc(t.teacher)}</p></details>
-        <div class="summary-box"><h4>9. Quick Summary | 快速总结</h4><ul>${t.takeaway.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>
+        <div class="summary-box"><h4>8. Quick Summary | 快速总结</h4><ul>${t.takeaway.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>
       </article>`;
     }
     function renderCoverage(rows) {
@@ -1318,6 +1327,7 @@
           ch.style.display = anyVisible || !q ? "" : "none";
         });
         meta.textContent = q ? `Showing ${visible} matching topics` : "Showing all topics";
+        if (window.refreshScrollSpy) window.refreshScrollSpy();
       });
     }
     function setupPracticeClicks() {
@@ -1341,9 +1351,61 @@
         });
       });
     }
+    function setupScrollSpy() {
+      const toc = document.querySelector(".toc");
+      const links = Array.from(document.querySelectorAll(".toc a"));
+      const linkById = new Map(links.map(link => [decodeURIComponent(link.getAttribute("href").slice(1)), link]));
+      let ticking = false;
+
+      function setActive(id) {
+        links.forEach(link => link.classList.remove("active", "active-parent"));
+        const active = linkById.get(id);
+        if (!active) return;
+        active.classList.add("active");
+        const section = document.getElementById(id);
+        const chapter = section?.closest(".chapter");
+        if (chapter) {
+          const chapterLink = linkById.get(chapter.id);
+          if (chapterLink && chapterLink !== active) chapterLink.classList.add("active-parent");
+        }
+        const linkTop = active.offsetTop;
+        const linkBottom = linkTop + active.offsetHeight;
+        if (linkTop < toc.scrollTop || linkBottom > toc.scrollTop + toc.clientHeight) {
+          toc.scrollTo({ top: Math.max(0, linkTop - 80), behavior: "smooth" });
+        }
+      }
+
+      function updateActive() {
+        ticking = false;
+        const candidates = Array.from(document.querySelectorAll(".topic:not(.hidden), .chapter"))
+          .filter(el => getComputedStyle(el).display !== "none");
+        let current = candidates[0]?.id;
+        let bestTop = -Infinity;
+        for (const el of candidates) {
+          const top = el.getBoundingClientRect().top;
+          if (top <= 150 && top > bestTop) {
+            bestTop = top;
+            current = el.id;
+          }
+        }
+        if (current) setActive(current);
+      }
+
+      function requestUpdate() {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(updateActive);
+        }
+      }
+      window.addEventListener("scroll", requestUpdate, { passive: true });
+      window.addEventListener("resize", requestUpdate);
+      requestUpdate();
+      return requestUpdate;
+    }
     render();
     setupSearch();
     setupPracticeClicks();
+    window.refreshScrollSpy = setupScrollSpy();
   </script>
 </body>
 </html>
