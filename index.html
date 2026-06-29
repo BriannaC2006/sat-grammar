@@ -403,7 +403,6 @@
       border: 1px solid #d7c7a6;
       background: #fff8e9;
     }
-    .coverage td:first-child { font-weight: 900; color: var(--strategy); }
     @media (max-width: 980px) {
       .topbar-inner { grid-template-columns: 1fr; }
       .layout { width: calc(100% - 32px); grid-template-columns: minmax(0, 1fr); }
@@ -574,8 +573,7 @@
           synthesisReviewTopic()
         ],
         checklist: ["能标出主语、谓语、宾语、表语、状语、补语。", "能判断从属连词和复合句。", "能处理状语省略和逻辑主语。", "能解释同位语和定语从句标点。", "能检查平行结构和逻辑词。"]
-      },
-      coverageChapter()
+      }
     ];
 
     function boundaryTopic() {
@@ -1158,41 +1156,6 @@
       });
     }
 
-    function coverageChapter() {
-      return {
-        id: "pdf-coverage",
-        title: "PDF Coverage Map | PDF 目录覆盖表",
-        label: "Exam Strategy",
-        intro: "按 PDF 目录点对应网页 section，便于备课检查。",
-        coverage: [
-          ["考点 1.1 Boundaries", "Boundaries chapter", "IC/DC, linking clauses, coordination, subordination, semicolons, supplements, punctuation"],
-          ["Linking clauses", "Linking Clauses; Connecting Sentences", "标点、并列、从属、关系从句"],
-          ["Subordination", "Subordination; Subordinating Conjunctions", "because, although, since, while, when, after, if"],
-          ["Supplements", "Supplements; Appositives; Relative Clauses", "essential/nonessential, paired punctuation"],
-          ["Punctuation", "Punctuation; Other Punctuation Uses", "comma, semicolon, colon, dash, period, no punctuation"],
-          ["考点 1.2 Form, Structure, Sense", "FSS chapter", "agreement, verb forms, modifier placement, possessives"],
-          ["Subject-verb agreement", "Subject-Verb Agreement", "真正主语和谓语一致"],
-          ["Pronoun-antecedent agreement", "Pronoun-Antecedent Agreement", "代词和先行词一致"],
-          ["Verb forms", "Verb Forms", "时态、语态、谓语/非谓语"],
-          ["Subject-modifier placement", "Subject-Modifier Placement; Logical Subject", "dangling/misplaced modifier"],
-          ["Plural and possessive nouns", "Plural and Possessive Nouns", "复数、所有格、its/it's"],
-          ["考点 2.1 Transitions", "Transitions; Logical Words", "同向、转折、因果、举例、总结、顺序"],
-          ["考点 2.2 Rhetorical Synthesis", "Rhetorical Synthesis", "根据目标筛选信息"],
-          ["Chapter 1 句子基本结构", "Sentence Components; Basic Sentence Patterns", "主语、谓语、宾语、表语、补语"],
-          ["Chapter 2 连接句子", "Connecting Sentences", "标点、并列、从属、变短语"],
-          ["Chapter 3 状语", "Adverbials; Adverbial Reduction; Logical Subject; Absolute Construction", "句首、句中、句末状语，省略，逻辑主语，独立主格"],
-          ["Chapter 4 同位语", "Appositives", "句首、句中、句末、特殊形式、限定性同位语"],
-          ["Chapter 5 定语", "Relative Clauses", "关系词、限定/非限定、特殊结构"],
-          ["Chapter 6 平行结构", "Parallel Structure", "and, but, or, 比较结构"],
-          ["Chapter 7 标点符号其他用法", "Other Punctuation Uses", "连贯表达、句末标点、语序"],
-          ["Chapter 8 动词、代词、名词", "Verbs, Pronouns, Nouns; FSS chapter", "主谓一致、时态、代词、名词所有格"],
-          ["Chapter 9 逻辑词", "Logical Words", "逻辑关系判断"],
-          ["Chapter 10 修辞综合", "Rhetorical Synthesis", "信息选择与整合"]
-        ],
-        checklist: ["PDF 每个目录点都有对应网页 section。", "备课时先看 coverage map，再进入具体章节。"]
-      };
-    }
-
     function T({id, title, label, concept, tests, rules, examples, traps, practice, teacher, takeaway}) {
       return { id, title, label, concept, tests, rules, examples, traps, practice, teacher, takeaway };
     }
@@ -1260,14 +1223,13 @@
       }).join("");
       content.innerHTML = chapters.map(ch => {
         const topicHtml = (ch.topics || []).map(renderTopic).join("");
-        const coverageHtml = ch.coverage ? renderCoverage(ch.coverage) : "";
         const checklist = ch.checklist ? `<div class="checklist"><h3>Exam Checklist | 考场检查清单</h3><ul>${ch.checklist.map(item => `<li>${esc(item)}</li>`).join("")}</ul></div>` : "";
         return `<section class="chapter" id="${ch.id}" data-title="${esc(ch.title)}">
           <div class="chapter-head">
             <div><h2>${esc(ch.title)}</h2><p class="lede">${esc(ch.intro)}</p></div>
             <div class="badge-row"><span class="badge ${labelClass(ch.label)}">${esc(ch.label)}</span></div>
           </div>
-          ${topicHtml}${coverageHtml}${checklist}
+          ${topicHtml}${checklist}
         </section>`;
       }).join("");
     }
@@ -1302,12 +1264,9 @@
         <div class="teaching-step"><h4>4. Examples | 例子</h4><div class="examples">${examples}</div></div>
         <div class="teaching-step"><h4>5. Common Traps | 易错点</h4><ul class="trap-list">${t.traps.map(x => renderTrap(x, t.title)).join("")}</ul></div>
         <div class="teaching-step practice-box"><h4>6. Mini SAT Question | 练习</h4><p>${esc(t.practice.stem)}</p><div class="answer-grid">${choices}</div></div>
-        <div class="teaching-step answer-step" aria-live="polite"><h4>7. Answer Explanation | 解析</h4><p class="answer-status"></p><p><strong>Answer: ${esc(t.practice.answer)}</strong></p><ol>${explanations}</ol></div>
-        <div class="summary-box"><h4>8. Quick Summary | 快速总结</h4><ul>${t.takeaway.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>
+        <div class="teaching-step answer-step" aria-live="polite"><h4>Answer Explanation | 解析</h4><p class="answer-status"></p><p><strong>Answer: ${esc(t.practice.answer)}</strong></p><ol>${explanations}</ol></div>
+        <div class="summary-box"><h4>7. Quick Summary | 快速总结</h4><ul>${t.takeaway.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>
       </article>`;
-    }
-    function renderCoverage(rows) {
-      return `<table class="coverage"><thead><tr><th>PDF 目录点</th><th>网页对应 section</th><th>覆盖内容</th></tr></thead><tbody>${rows.map(r => `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join("")}</tbody></table>`;
     }
     function setupSearch() {
       const input = document.getElementById("search");
